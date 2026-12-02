@@ -326,6 +326,51 @@ footer .brand{margin-bottom:14px}
   .x{top:10px;right:10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ===== HIROSE STUDIO theme: square-cornered, editorial "photo book" look (distinct from silverfoxpro.com) ===== */
+:root{--bg:#f2f0ea;--paper:#fbfaf6;--ink:#1a1a1a;--muted:#6b6860;--line:rgba(26,26,26,.14);--radius:0;--radius-sm:0}
+body{background:var(--bg)}
+.nav{background:rgba(251,250,246,.9);border-bottom:1px solid var(--line)}
+.links a{border-radius:0;position:relative}
+.links a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s var(--ease)}
+.links a:hover{background:none}
+.links a:hover::after{transform:scaleX(1)}
+.btn,.nav .btn{border-radius:0;letter-spacing:.06em;font-weight:500}
+.icon-btn{border-radius:0;background:transparent;border:1px solid var(--line)}
+.hero .pause{border-radius:0}
+.kick{display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:32px;height:1px;background:var(--gold)}
+h2{font-family:var(--mincho);font-weight:700;letter-spacing:.04em}
+h3.sub{font-family:var(--mincho);letter-spacing:.04em;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lead{letter-spacing:.04em}
+/* cards: square corners, hairline frame instead of floating shadows */
+.card,.tile,.card.tile{border-radius:0;box-shadow:none;border:1px solid var(--line);background:var(--paper)}
+@media (hover:hover){.card:hover{transform:none;box-shadow:none;border-color:var(--gold)}.card:hover .ph img{transform:scale(1.05)}}
+.card h4{font-family:var(--mincho);font-weight:700;letter-spacing:.03em}
+.card .k{letter-spacing:.22em}
+.card .more::after{border-radius:0;background-color:transparent;border:1px solid var(--line)}
+.play{border-radius:0}
+.cat{border:0}
+.cat.dark .ico{border-radius:0}
+.cat .lbl b{font-family:var(--mincho);letter-spacing:.06em}
+.art::before{width:auto;aspect-ratio:auto;border-radius:0;inset:10px;right:10px;top:10px;border:1px solid var(--o,rgba(255,255,255,.28))}
+.art .gl.jp{letter-spacing:.12em}
+.t-sand{--c:#e6e1d3}
+.panel{border-radius:0;box-shadow:none;border:1px solid var(--line);background:var(--paper)}
+.panel.dark{border-color:var(--ink)}
+.panel h4{font-family:var(--mincho);letter-spacing:.04em}
+.ul li::before{border-radius:0;width:6px;height:6px}
+.yt-banner{border-radius:0}
+.yt-banner .yt{border-radius:0}
+form input[type=text],form input[type=email],form input[type=tel],form textarea{border-radius:0;background:#fff}
+.chips label{border-radius:0;border:1px solid var(--line);background:#fff}
+/* viewer */
+.sheet{border-radius:0;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.x{border-radius:0}
+.arrow{border-radius:0}
+.sheet .media .bigplay{border-radius:0}
+.dots i,.dots i.on{border-radius:0}
+.sheet h3{font-family:var(--mincho);letter-spacing:.03em}
 </style>
 </head>
 <body>
