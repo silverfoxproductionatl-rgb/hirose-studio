@@ -865,6 +865,9 @@ form input[type=text],form input[type=email],form input[type=tel],form textarea{
   moreBtn.textContent=`すべての写真を見る（${GAL.length}枚）`;
   moreBtn.addEventListener('click',()=>{document.querySelectorAll('#galleryGrid [hidden]').forEach(el=>el.hidden=false);moreBtn.parentElement.remove()});
 
+  // ---------- images: retry once if the old server drops a request ----------
+  document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||i.dataset.retry)return;i.dataset.retry='1';setTimeout(()=>{i.src=i.src.split('?')[0]+'?r='+Date.now()},900+Math.random()*900)},true);
+
   // ---------- header ----------
   const root=document.documentElement, nav=document.getElementById('nav');
   // content offset always equals the real header height (no double spacing, nothing hidden)
