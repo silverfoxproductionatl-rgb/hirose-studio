@@ -6,6 +6,7 @@
 <title>株式会社ヒロセ・スタジオ｜埼玉県所沢市・入間市の写真撮影・映像制作・ドローン空撮</title>
 <meta name="description" content="埼玉県所沢市・入間市の株式会社ヒロセ・スタジオ。ドローン空撮（無人航空機操縦士 一等）、映像制作、竣工写真・商品・人物などの写真撮影、ロゴやパンフレットのグラフィック、PDFからの電子ブック制作まで。「イメージで伝える。」">
 <meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://hirosestudio.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
@@ -873,7 +874,7 @@ footer .brand{margin-bottom:14px}
       const fr=document.createElement('div');fr.className='frame';
       const i=document.createElement('img');i.src=img.src;i.alt=img.alt;i.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto';
       const b=document.createElement('button');b.className='bigplay';b.setAttribute('aria-label','映像を再生');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-      b.addEventListener('click',ev=>{ev.stopPropagation();fr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${card.dataset.yt}?autoplay=1&rel=0&playsinline=1${card.dataset.start?'&start='+card.dataset.start:''}" title="${esc(card.querySelector('h4').textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
+      b.addEventListener('click',ev=>{ev.stopPropagation();fr.innerHTML=`<iframe src="https://www.youtube.com/embed/${card.dataset.yt}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}${card.dataset.start?'&start='+card.dataset.start:''}" title="${esc(card.querySelector('h4').textContent)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>`});
       fr.append(i,b); vMedia.appendChild(fr);
     } else if(img){
       const i=document.createElement('img');i.src=img.dataset.full||img.currentSrc||img.src;i.alt=img.alt;if(isPhoto)i.className='fit';vMedia.appendChild(i);
