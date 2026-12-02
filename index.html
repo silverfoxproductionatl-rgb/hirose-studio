@@ -443,7 +443,7 @@ footer .brand{margin-bottom:14px}
         <div class="detail" data-title="MATRICE600pro＋SONYα7Rで最高画質のスチル写真" data-k="Still photo"><p>ご要望にお応えして、SONYα7Rを縦に設置することに成功しました。これによりトリミング無しで高画質画像を提供させていただきます。</p><p>MATRICE600pro+SONYα7Rで最高画質のスチル写真を撮影します。画像解像度は約4200万画素（7952×5304pixel)。B全サイズのポスターや展示会やマンションのからの展望に最適の効果を発揮します。</p></div>
       </button>
       <button class="card" data-group="drone">
-        <div class="ph"><img src="https://hirosestudio.com/wp-content/uploads/2021/01/07.jpg" alt="ドローン空撮の実績" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="https://hirosestudio.com/wp-content/uploads/2021/01/o1.jpg" alt="ドローンで撮影したオーロラ（カナダ・イエローナイフ）" loading="lazy" decoding="async"></div>
         <div class="body"><span class="k">Achievements</span><h4>実績：日本人初、オーロラをドローンで撮影</h4><p>2018年9月、カナダ・イエローナイフにて。NHK「いとしのオーロラ」</p><span class="more">詳しく</span></div>
         <div class="detail" data-title="実績" data-k="Achievements"><p>2014年よりドローン空撮を開始。CMやTV番組など数々の番組で実績を積んで来ました。2018年９月、カナダのイエローナイフでは、日本人では初めてのオーロラをドローンで撮影することに成功しました。</p><p>（2018年NHK放映「いとしのオーロラ」）</p></div>
       </button>
@@ -874,7 +874,7 @@ footer .brand{margin-bottom:14px}
       const fr=document.createElement('div');fr.className='frame';
       const i=document.createElement('img');i.src=img.src;i.alt=img.alt;i.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto';
       const b=document.createElement('button');b.className='bigplay';b.setAttribute('aria-label','映像を再生');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-      b.addEventListener('click',()=>{fr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${card.dataset.yt}?autoplay=1&rel=0&playsinline=1${card.dataset.start?'&start='+card.dataset.start:''}" title="${esc(card.querySelector('h4').textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
+      b.addEventListener('click',ev=>{ev.stopPropagation();fr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${card.dataset.yt}?autoplay=1&rel=0&playsinline=1${card.dataset.start?'&start='+card.dataset.start:''}" title="${esc(card.querySelector('h4').textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
       fr.append(i,b); vMedia.appendChild(fr);
     } else if(img){
       const i=document.createElement('img');i.src=img.dataset.full||img.currentSrc||img.src;i.alt=img.alt;if(isPhoto)i.className='fit';vMedia.appendChild(i);
@@ -953,7 +953,7 @@ footer .brand{margin-bottom:14px}
   });
   document.querySelectorAll('.card[data-group][role=button]').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}}));
   // outside click/tap closes
-  V.addEventListener('click',e=>{if(!e.target.closest('.sheet,.arrow'))close()});
+  V.addEventListener('click',e=>{if(!e.target.isConnected)return;if(!e.target.closest('.sheet,.arrow'))close()});
   prevB.addEventListener('click',()=>go(-1)); nextB.addEventListener('click',()=>go(1));
   document.addEventListener('keydown',e=>{
     if(!V.classList.contains('on'))return;
