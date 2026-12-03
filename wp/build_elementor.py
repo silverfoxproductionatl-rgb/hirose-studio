@@ -225,7 +225,7 @@ footer = con('hs-footer', [con('hs-wrap', [
         T('<h5>MENU</h5><ul><li><a href="#top">HOME</a></li><li><a href="#drone">ドローン撮影</a></li><li><a href="#movie">映像制作</a></li><li><a href="#photo">写真</a></li><li><a href="#graphic">グラフィック</a></li><li><a href="#ebook">電子ブック</a></li><li><a href="#company">会社概要＆お問い合わせ</a></li></ul>'),
         T('<h5>SNS</h5><ul><li><a href="https://www.instagram.com/kinya.hirose/?hl=ja" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/kinya.hirose.1?locale=ja_JP" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/channel/UCRNEsJGvAHX1CzIWx7i1UGw" target="_blank" rel="noopener">YouTube</a></li></ul>'),
     ]),
-    T('<p>2026 hirosestudio © All Rights Reserved.</p>', 'hs-copy'),
+    T('<p>2026 hirosestudio © All Rights Reserved.<br>Website designed by <a href="https://silverfoxpro.com/" target="_blank" rel="noopener">Silver Fox Production ATL, Inc.</a></p>', 'hs-copy'),
 ])])
 
 # ================= multi-page assembly =================
@@ -268,7 +268,7 @@ def wrap_of(sec): return sec['elements'][0]['elements']
 # --- web section (from widget file) ---
 WEBS = open('/home/claude/hirose-studio/wp/webs_widget.txt', encoding='utf-8').read().replace(
     "framed=window.top!==window.self}catch(e){}", "framed=window.top!==window.self&&!/elementor-preview/.test(location.search)}catch(e){}")
-web = section('web', head('Web design', 'ウェブサイト制作', 'これまでに制作したウェブサイトのサンプルです。パソコンとスマートフォン、両方の見え方をご覧いただけます。') + [w('html', 'hs-webs-w', html=WEBS)])
+web = section('web', head('Web design', 'ウェブサイト制作', '撮影・映像はヒロセ・スタジオが、サイトの設計・制作は提携先の Silver Fox Production ATL, Inc.（米国）が担当します。ご相談・お見積もりの窓口はヒロセ・スタジオが承ります。下のサンプルはすべて Silver Fox Production ATL, Inc. の制作です。') + [w('html', 'hs-webs-w', html=WEBS)])
 
 # --- top: service cards linking to pages ---
 def svc(k, img, en, jp, art_=None):
@@ -297,7 +297,7 @@ t_drone = teaser('drone', 'Drone', 'ドローン撮影', '2014年よりドロー
                  [grid('', 3, 3, 2, copy.deepcopy(drone_cards[:3]))], 'ドローン撮影の詳細・料金を見る ›')
 t_movie = teaser('movie', 'Movies', '映像制作', '通常撮影＋ドローンを使用して伝わる映像を。カードを開くとその場で映像をご覧いただけます。',
                  [grid('', 4, 3, 2, copy.deepcopy(movie_cards[:4]))], 'すべての映像を見る（%d本）›' % len(movie_cards))
-t_web = teaser('web', 'Web design', 'ウェブサイト制作', 'これまでに制作したウェブサイトのサンプルです。パソコンとスマートフォン、両方の見え方をご覧いただけます。',
+t_web = teaser('web', 'Web design', 'ウェブサイト制作', '撮影・映像はヒロセ・スタジオが、サイトの設計・制作は提携先の Silver Fox Production ATL, Inc.（米国）が担当します。ご相談・お見積もりの窓口はヒロセ・スタジオが承ります。下のサンプルはすべて Silver Fox Production ATL, Inc. の制作です。',
                [w('html', 'hs-webs-w', html=WEBS)], 'ウェブ制作の詳細を見る ›')
 t_photo = teaser('photo', 'Photo', '写真撮影', '竣工写真や商品・人物撮影、あらゆる撮影に対応します。',
                  [gallery(GOLF[:5])], 'ギャラリーをすべて見る ›')

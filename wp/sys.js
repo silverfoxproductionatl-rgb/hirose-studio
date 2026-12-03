@@ -4,6 +4,10 @@
   function setNav(){ if(nav) root.style.setProperty('--nav-h',nav.offsetHeight+'px'); }
   setNav(); if(window.ResizeObserver&&nav) new ResizeObserver(setNav).observe(nav);
   if(ED) return;
+
+  // when this page is shown inside a website-sample screen, let the parent scroll it
+  (function(){var fr=false;try{fr=window.top!==window.self}catch(e){fr=true}if(!fr)return;function info(src){try{src.postMessage({sfxInfo:{max:document.documentElement.scrollHeight-innerHeight,y:scrollY}},'*')}catch(e){}}
+  addEventListener('message',function(e){var d=e.data;if(!d||!d.sfx)return;if(d.sfx==='to'&&typeof d.y==='number')scrollTo(0,d.y);info(e.source)});})();
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 
