@@ -230,9 +230,9 @@ footer = con('hs-footer', [con('hs-wrap', [
 
 # ================= multi-page assembly =================
 import copy, re
-TOP = '/home-elementor/'
-SLUG = {'drone':'drone','movie':'movie','web':'web','photo':'photo','graphic':'graphic','ebook':'ebook','company':'company'}
-def P(k): return TOP + SLUG[k] + '/'
+TOP = '/'
+SLUG = {'drone':'drone','movie':'movie','web':'web','photo':'photo','graphic':'graphic','ebook':'actibook','company':'company'}
+def P(k): return '/' + SLUG[k] + '/'
 
 def relink(obj, here):
     """rewrite in-page anchors to page URLs for this page"""
