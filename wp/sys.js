@@ -25,7 +25,7 @@
   var YT=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})(?:[^\s<"]*?[?&]t=(\d+))?/;
   function ytOf(card){ var d=card.querySelector('.hs-detail'); if(!d) return null; var m=(d.innerHTML||'').match(YT); return m?{id:m[1],t:m[2]||''}:null; }
   // add play badges to video cards
-  document.querySelectorAll('.hs-card').forEach(function(c){ if(ytOf(c)){ var ph=c.querySelector('.hs-ph'); if(ph&&!ph.querySelector('.hs-play')){ var s=document.createElement('span'); s.className='hs-play'; s.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'; ph.appendChild(s);} } c.setAttribute('tabindex','0'); c.setAttribute('role','button'); });
+  document.querySelectorAll('.hs-card').forEach(function(c){ if(ytOf(c)){ var ph=c.querySelector('.hs-ph'); if(ph&&!ph.querySelector('.hs-play')){ var s=document.createElement('span'); s.className='hs-play'; s.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'; ph.appendChild(s);} } if(c.tagName!=='A'){c.setAttribute('tabindex','0'); c.setAttribute('role','button');} });
 
   // gallery items act as cards; collapse long galleries
   document.querySelectorAll('.hs-photos').forEach(function(w){
@@ -108,7 +108,7 @@
   }
   document.addEventListener('click',function(e){
     if(V.contains(e.target)) return;
-    var c=e.target.closest('.hs-card, .hs-photos .gallery-item'); if(!c) return;
+    var c=e.target.closest('.hs-card, .hs-photos .gallery-item'); if(!c||c.tagName==='A') return;
     if(e.target.closest('a')&&!e.target.closest('.gallery-item')) return;
     e.preventDefault(); open(c);
   });

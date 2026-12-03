@@ -228,6 +228,97 @@ footer = con('hs-footer', [con('hs-wrap', [
     T('<p>2026 hirosestudio © All Rights Reserved.</p>', 'hs-copy'),
 ])])
 
-page = [system, hero, works, drone, movie, photo, graphic, ebook, company, contact, footer]
-json.dump(page, open('/home/claude/hirose-studio/wp/elementor.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print('ok', len(json.dumps(page, ensure_ascii=False)))
+# ================= multi-page assembly =================
+import copy, re
+TOP = '/home-elementor/'
+SLUG = {'drone':'drone','movie':'movie','web':'web','photo':'photo','graphic':'graphic','ebook':'ebook','company':'company'}
+def P(k): return TOP + SLUG[k] + '/'
+
+def relink(obj, here):
+    """rewrite in-page anchors to page URLs for this page"""
+    s = json.dumps(obj, ensure_ascii=False)
+    for k in SLUG:
+        s = s.replace('href=\\"#%s\\"' % k, 'href=\\"%s\\"' % P(k))
+        s = s.replace('"url": "#%s"' % k, '"url": "%s"' % P(k))
+    if here != 'top':
+        s = s.replace('href=\\"#contact\\"', 'href=\\"%s#contact\\"' % TOP).replace('"url": "#contact"', '"url": "%s#contact"' % TOP)
+        s = s.replace('href=\\"#top\\"', 'href=\\"%s\\"' % TOP).replace('"url": "#works"', '"url": "%s#works"' % TOP)
+    return json.loads(s)
+
+def fresh(obj):
+    s = json.dumps(obj, ensure_ascii=False)
+    s = re.sub(r'"(id|_id)": "[0-9a-f]{7}"', lambda m: '"%s": "%s"' % (m.group(1), nid()), s)
+    return json.loads(s)
+
+# nav with web link
+NAVL = [('drone','ドローン撮影','DRONE'),('movie','映像制作','MOVIES'),('web','ウェブ制作','WEB DESIGN'),('photo','写真','PHOTO'),('graphic','グラフィック','GRAPHIC'),('ebook','電子ブック','DIGITAL BOOKS'),('company','会社概要','COMPANY')]
+def sys_for(here):
+    h = sys_html
+    ul = ''.join('<li><a href="#%s"%s>%s</a></li>' % (k, ' class="cur"' if k == here else '', jp) for k, jp, en in NAVL)
+    h = re.sub(r'<ul>.*?</ul>', '<ul>' + ul + '</ul>', h, count=1, flags=re.S)
+    dr = ''.join('<a href="#%s">%s<small>%s</small></a>' % (k, jp, en) for k, jp, en in NAVL) + '<a href="#contact">お問い合わせ<small>CONTACT</small></a>'
+    h = re.sub(r'(<nav class="hs-drawer"[^>]*>).*?(</nav>)', lambda m: m.group(1) + dr + m.group(2), h, count=1, flags=re.S)
+    return con('hs-sys', [w('html', 'hs-sys-w', html=h)])
+
+FOOT_MENU = '<h5>MENU</h5><ul><li><a href="#top">HOME</a></li>' + ''.join('<li><a href="#%s">%s</a></li>' % (k, jp) for k, jp, en in NAVL) + '<li><a href="#contact">お問い合わせ</a></li></ul>'
+footer['elements'][0]['elements'][0]['elements'][1]['settings']['editor'] = FOOT_MENU
+
+def wrap_of(sec): return sec['elements'][0]['elements']
+
+# --- web section (from widget file) ---
+WEBS = open('/home/claude/hirose-studio/wp/webs_widget.txt', encoding='utf-8').read().replace(
+    "framed=window.top!==window.self}catch(e){}", "framed=window.top!==window.self&&!/elementor-preview/.test(location.search)}catch(e){}")
+web = section('web', head('Web design', 'ウェブサイト制作', 'これまでに制作したウェブサイトのサンプルです。パソコンとスマートフォン、両方の見え方をご覧いただけます。') + [w('html', 'hs-webs-w', html=WEBS)])
+
+# --- top: service cards linking to pages ---
+def svc(k, img, en, jp, art_=None):
+    media = IMG(img, jp) if img else art_
+    c = card(media, jp, en, '', '', 'hs-cat' + (' dark' if not img else ''))
+    c['settings'].update({'html_tag': 'a', 'link': {'url': '#' + k, 'is_external': '', 'nofollow': ''}})
+    return c
+services = section('works', head('Works', 'ポテンシャルを120％伝える') + [grid('', 4, 4, 3, [
+    svc('drone', '2021/01/o1.jpg', 'Drone', 'ドローン撮影'),
+    svc('movie', '2021/01/MUSE.jpg', 'Movies', '映像制作'),
+    svc('web', None, 'Web design', 'ウェブ制作', art('WEB', '', 't-ink')),
+    svc('photo', '2025/03/IMGL8686-scaled.jpg', 'Photo', '写真撮影'),
+    svc('graphic', '2024/06/honda1-724x1024.jpg', 'Graphic', 'グラフィック'),
+    svc('ebook', '2026/06/20266月メニューめくる-1-215x300.jpg', 'Digital books', '電子ブック'),
+    svc('company', 'elementor/thumbs/HIROSE-scaled-p0rcchekoa2fyqwzkgcuiqh4dklla006wqqe0turn4.jpg', 'Company', '会社概要'),
+    svc('contact', None, 'Contact', 'お問い合わせ', art('✉', '', 't-gold')),
+])], tight=True)
+
+def more(text, k): return BTN(text, '#' + k, 'hs-more')
+def teaser(k, kick, title, desc, body, btn):
+    return section(k + '-t', head(kick, title, desc) + body + [more(btn, k)])
+
+drone_cards = wrap_of(drone)[3]['elements']
+movie_cards = wrap_of(movie)[4]['elements']
+t_drone = teaser('drone', 'Drone', 'ドローン撮影', '2014年よりドローン空撮を開始。CMやTV番組など数々の番組で実績を積んで来ました。',
+                 [grid('', 3, 3, 2, copy.deepcopy(drone_cards[:3]))], 'ドローン撮影の詳細・料金を見る ›')
+t_movie = teaser('movie', 'Movies', '映像制作', '通常撮影＋ドローンを使用して伝わる映像を。カードを開くとその場で映像をご覧いただけます。',
+                 [grid('', 4, 3, 2, copy.deepcopy(movie_cards[:4]))], 'すべての映像を見る（%d本）›' % len(movie_cards))
+t_web = teaser('web', 'Web design', 'ウェブサイト制作', 'これまでに制作したウェブサイトのサンプルです。パソコンとスマートフォン、両方の見え方をご覧いただけます。',
+               [w('html', 'hs-webs-w', html=WEBS)], 'ウェブ制作の詳細を見る ›')
+t_photo = teaser('photo', 'Photo', '写真撮影', '竣工写真や商品・人物撮影、あらゆる撮影に対応します。',
+                 [gallery(GOLF[:5])], 'ギャラリーをすべて見る ›')
+
+def first(sec):
+    sec = copy.deepcopy(sec); sec['settings']['css_classes'] += ' hs-first'; return sec
+cta = section('cta', [con('hs-cta-band', [T('<p>どうぞお気軽にお問い合わせ・ご相談ください</p>', 'hs-ct'),
+    T('<p>見積もり依頼・制作依頼・その他のお問い合わせなど、まずはどんなことでもお気軽にご相談ください。</p>', 'hs-cd'),
+    con('hs-cta', [BTN('お問い合わせ', '#contact', 'hs-btn-gold'), BTN('04-2962-4868', 'tel:0429624868', 'hs-btn-light')])])])
+
+PAGES = {
+  'top': [sys_for('top'), hero, services, t_drone, t_movie, t_web, t_photo, contact, footer],
+  'drone': [sys_for('drone'), first(drone), cta, footer],
+  'movie': [sys_for('movie'), first(movie), cta, footer],
+  'web': [sys_for('web'), first(web), cta, footer],
+  'photo': [sys_for('photo'), first(photo), cta, footer],
+  'graphic': [sys_for('graphic'), first(graphic), cta, footer],
+  'ebook': [sys_for('ebook'), first(ebook), cta, footer],
+  'company': [sys_for('company'), first(company), cta, footer],
+}
+TITLES = {'drone':'ドローン撮影','movie':'映像制作','web':'ウェブ制作','photo':'写真撮影','graphic':'グラフィック','ebook':'電子ブック','company':'会社概要'}
+out = {k: relink(fresh(v), k) for k, v in PAGES.items()}
+json.dump({'pages': out, 'titles': TITLES, 'slugs': SLUG}, open('/home/claude/hirose-studio/wp/pages.json', 'w', encoding='utf-8'), ensure_ascii=False)
+print({k: len(json.dumps(v, ensure_ascii=False)) for k, v in out.items()})
