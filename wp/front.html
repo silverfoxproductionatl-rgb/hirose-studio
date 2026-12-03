@@ -1,0 +1,1031 @@
+<style>
+html{margin-top:0!important}
+body.hs-renewal{margin:0}
+#wpadminbar{display:none!important}
+</style>
+<script>document.body.classList.add('hs-renewal');</script>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"株式会社ヒロセ・スタジオ",
+  "alternateName":"HIROSE STUDIO",
+  "url":"https://hirosestudio.com/",
+  "telephone":"+81-4-2962-4868",
+  "faxNumber":"+81-4-2965-0430",
+  "email":"pshirose75@gmail.com",
+  "foundingDate":"2015",
+  "founder":{"@type":"Person","name":"広瀬 欣也"},
+  "address":{"@type":"PostalAddress","postalCode":"359-1141","addressRegion":"埼玉県","addressLocality":"所沢市","streetAddress":"小手指町1-25-1-1008","addressCountry":"JP"},
+  "department":{"@type":"LocalBusiness","name":"IRUMA STUDIO","address":{"@type":"PostalAddress","postalCode":"358-0012","addressRegion":"埼玉県","addressLocality":"入間市","streetAddress":"東藤沢3-14-3","addressCountry":"JP"}},
+  "sameAs":["https://www.instagram.com/kinya.hirose/","https://www.facebook.com/kinya.hirose.1","https://www.youtube.com/channel/UCRNEsJGvAHX1CzIWx7i1UGw"],
+  "knowsAbout":["ドローン空撮","映像制作","竣工写真","商品撮影","人物撮影","グラフィックデザイン","電子ブック"]
+}
+</script>
+<style>
+:root{
+  --gold:#a3953a;            /* HIROSE STUDIO logo gold */
+  --gold-deep:#857823;
+  --ink:#1d1d1f;
+  --bg:#f5f5f7;
+  --paper:#ffffff;
+  --muted:#6e6e73;
+  --line:rgba(0,0,0,.08);
+  --sea:#4f9fbd;
+  --radius:20px;
+  --radius-sm:14px;
+  --gap:20px;
+  --pad:clamp(16px,4vw,40px);
+  --nav-h:60px;
+  --sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --latin:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:var(--nav-h)}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:12px;top:12px;z-index:300;background:#fff;padding:8px 14px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.en{font-family:var(--latin);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- fixed header (always visible) ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav-in{height:60px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--gold);flex-shrink:0}
+.brand svg{width:34px;height:34px}
+.brand .wm{font-family:var(--latin);font-size:19px;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.brand .wm b{font-weight:600}
+.brand .wm span{font-weight:400}
+.links{display:flex;gap:2px;margin:0 0 0 auto;padding:0;list-style:none}
+.links a{display:block;text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 11px;border-radius:999px;transition:background .2s,color .2s;white-space:nowrap}
+.links a:hover{background:rgba(0,0,0,.05)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),background .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--gold-deep)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold-deep)}
+.btn-ghost{background:rgba(0,0,0,.06);color:var(--ink)}
+.btn-ghost:hover{background:rgba(0,0,0,.1)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:#f0eee4}
+.nav .btn{min-height:38px;padding:0 16px;font-size:13.5px}
+.icon-btn{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.06);border:0;cursor:pointer;color:var(--ink);text-decoration:none;flex-shrink:0}
+.icon-btn svg{width:19px;height:19px}
+.menu-btn{display:none}
+.drawer{display:none}
+@media (max-width:1060px){
+  .links{display:none}
+  .menu-btn{display:inline-grid}
+  .actions{margin-left:auto}
+  .drawer{display:block;position:fixed;left:0;right:0;top:var(--nav-h);z-index:99;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:6px max(var(--pad),env(safe-area-inset-left)) 16px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s var(--ease),visibility .25s;max-height:calc(100vh - var(--nav-h));overflow:auto}
+  .drawer.open{opacity:1;transform:none;visibility:visible}
+  .drawer a{display:flex;justify-content:space-between;padding:13px 4px;font-size:16.5px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+  .drawer a small{font-family:var(--latin);font-weight:500;letter-spacing:.12em;color:var(--muted);font-size:11px;align-self:center}
+  .drawer a:last-child{border:0}
+}
+@media (max-width:420px){.brand .wm{font-size:16.5px}.brand svg{width:30px;height:30px}.nav .btn{padding:0 13px}.nav-in{gap:8px}}
+
+/* ---------- hero (starts right under the header: no empty band) ---------- */
+.hero{position:relative;height:clamp(420px,68svh,700px);overflow:hidden;background:var(--sea);color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.42) 100%),linear-gradient(90deg,rgba(0,40,60,.28),rgba(0,0,0,0) 60%)}
+.hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(26px,5vw,56px)}
+.hero .eyebrow{font-size:12px;font-weight:500;margin:0 0 10px;opacity:.95}
+.hero h1{font-family:var(--mincho);font-weight:700;font-size:clamp(46px,8.4vw,104px);line-height:1.08;letter-spacing:.02em;margin:0 0 16px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero p{margin:0 0 22px;max-width:34em;font-size:clamp(14.5px,1.6vw,17px);line-height:1.85;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .pause{position:absolute;right:max(var(--pad),env(safe-area-inset-right));bottom:clamp(26px,5vw,56px);z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero .pause svg{width:16px;height:16px}
+@media (max-width:560px){.hero .cta .btn{min-height:42px;padding:0 18px;font-size:14px}.hero p{max-width:none}.hero .pause{top:14px;bottom:auto}}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(48px,7vw,92px) 0 0}
+section.block.tight{padding-top:clamp(22px,3.4vw,36px)}
+.head{margin-bottom:clamp(18px,3vw,30px)}
+.kick{display:block;font-family:var(--latin);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px}
+h2{font-size:clamp(28px,4.4vw,48px);line-height:1.25;letter-spacing:.01em;margin:0;font-weight:700}
+.head p{margin:12px 0 0;color:#424245;max-width:44em;font-size:clamp(15px,1.6vw,17px)}
+h3.sub{font-size:clamp(19px,2.2vw,24px);margin:clamp(30px,4.5vw,48px) 0 14px;font-weight:700;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h3.sub small{font-family:var(--latin);font-weight:500;font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.lead{font-family:var(--mincho);font-size:clamp(22px,3vw,34px);line-height:1.6;font-weight:700;margin:0 0 10px}
+.lead em{font-style:normal;color:var(--gold-deep)}
+.note{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+
+/* ---------- grids (uniform gaps everywhere) ---------- */
+.grid{display:grid;gap:var(--gap)}
+.g6{grid-template-columns:repeat(6,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1000px){.g6{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(4,1fr)}.g4{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+  :root{--gap:12px}
+  .g4,.g2.lg-2,.g3.lg{grid-template-columns:repeat(2,1fr)}   /* larger cards: 2 per row */
+  .g5,.g6,.g3.sm{grid-template-columns:repeat(3,1fr)}        /* small cards: max 3 per row */
+  .g2.stack-sm{grid-template-columns:1fr}
+}
+
+/* ---------- cards ---------- */
+.card{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);background:var(--paper);overflow:hidden;cursor:pointer;text-align:left;border:0;padding:0;font:inherit;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px -20px rgba(0,0,0,.3);transition:transform .45s var(--ease),box-shadow .45s var(--ease);-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 44px -24px rgba(0,0,0,.38)}.card:hover .ph img{transform:scale(1.04)}}
+.card:active{transform:scale(.985)}
+.card .ph{position:relative;aspect-ratio:16/10;background:#e8e8ed;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .k{font-family:var(--latin);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
+.card h4{margin:0;font-size:16.5px;line-height:1.45;font-weight:700}
+.card .body p{margin:0;font-size:13.5px;color:#57575c;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .more{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.card .more::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/11px no-repeat}
+.play{position:absolute;left:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.play svg{width:15px;height:15px;fill:#fff;margin-left:2px}
+.detail{display:none}
+.card[hidden]{display:none}
+
+/* small category cards (photo + label) */
+.cat .ph{aspect-ratio:1/1}
+.cat .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6))}
+.cat .lbl{position:absolute;left:14px;right:12px;bottom:12px;z-index:1;color:#fff}
+.cat .lbl b{display:block;font-size:15.5px;line-height:1.3}
+.cat .lbl small{font-family:var(--latin);font-size:10px;letter-spacing:.18em;opacity:.9}
+.cat.dark .ph{background:var(--ink)}
+.cat.dark .ph::after{display:none}
+.cat.dark .ico{position:absolute;top:16px;left:14px;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}
+.cat.dark .ico svg{width:19px;height:19px}
+
+/* photo-only tiles */
+.tile{border-radius:var(--radius-sm)}
+.tile .ph{aspect-ratio:1/1}
+.tile.wide .ph{aspect-ratio:3/2}
+.tile.poster .ph{aspect-ratio:1/1.414;background:#fff}
+.tile.poster .ph img{object-fit:contain}
+
+/* typographic panels for cards that have no photo */
+.art{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--c,var(--ink));color:var(--t,#fff);aspect-ratio:16/10;padding:10px;text-align:center}
+.art .gl{position:relative;z-index:1;font-family:var(--latin);font-weight:500;font-size:clamp(24px,3.2vw,40px);line-height:1.1;letter-spacing:.04em}
+.art .gl.jp{font-family:var(--mincho);font-weight:700;letter-spacing:.06em}
+.art .gl small{display:block;font-size:.36em;letter-spacing:.2em;margin-top:8px;opacity:.85}
+.art::before{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;border:1px solid var(--o,rgba(255,255,255,.2));right:-16%;top:-26%}
+.t-ink{--c:#1d1d1f;--t:#f5f1e3;--o:rgba(163,149,58,.45)}
+.t-gold{--c:var(--gold);--t:#fff}
+.t-sea{--c:#2f6f86;--t:#fff}
+.t-sand{--c:#ece7d6;--t:var(--ink);--o:rgba(0,0,0,.12)}
+@media (max-width:560px){.art .gl{font-size:clamp(19px,6vw,26px)}}
+
+@media (max-width:560px){
+  .card .body{padding:11px 12px 13px;gap:3px}
+  .card h4{font-size:14px}
+  .card .body p{font-size:12.5px}
+  .card .k{font-size:9px;letter-spacing:.14em}
+  .card .more{font-size:11.5px;padding-top:5px}
+  .cat .lbl{left:10px;bottom:9px;right:8px}
+  .cat .lbl b{font-size:13px}
+  .cat .lbl small{font-size:8.5px;letter-spacing:.12em}
+  .play{width:32px;height:32px;left:8px;bottom:8px}
+  .tile{border-radius:12px}
+}
+
+/* feature (wide photo card) */
+.feature{display:grid;grid-template-columns:1.15fr 1fr;min-height:380px}
+.feature .ph{aspect-ratio:auto;min-height:100%}
+.feature .ph img{position:absolute;inset:0}
+.feature .body{padding:clamp(22px,4vw,46px);justify-content:center;gap:10px}
+.feature h4{font-size:clamp(22px,2.8vw,30px);line-height:1.4}
+.feature .body p{-webkit-line-clamp:5;font-size:15px}
+@media (max-width:760px){.feature{grid-template-columns:1fr;min-height:0}.feature .ph{aspect-ratio:16/10}.feature .body p{-webkit-line-clamp:3;font-size:14px}}
+
+/* panels / tables */
+.panel{background:var(--paper);border-radius:var(--radius);padding:clamp(20px,3.4vw,38px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px -22px rgba(0,0,0,.3)}
+.panel h4{margin:0 0 12px;font-size:clamp(18px,2vw,22px)}
+.panel.dark{background:var(--ink);color:#f5f5f7}
+table.price{width:100%;border-collapse:collapse;font-size:15px}
+table.price th,table.price td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.price th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em}
+table.price td.num{white-space:nowrap;font-weight:700;font-feature-settings:"tnum"}
+table.price td.num small{font-weight:500;color:var(--muted)}
+table.price tr:last-child td{border-bottom:0}
+@media (max-width:560px){table.price{font-size:13.5px}table.price th,table.price td{padding:10px 6px}}
+.ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ul li{position:relative;padding-left:18px}
+.ul li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+dl.info{margin:0;display:grid}
+dl.info div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+dl.info div:last-child{border:0}
+dl.info dt{font-size:12.5px;font-weight:700;color:var(--muted);padding-top:2px}
+dl.info dd{margin:0}
+@media (max-width:560px){dl.info div{grid-template-columns:84px 1fr;font-size:14px}}
+
+.yt-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px 16px 22px;border-radius:var(--radius);background:var(--ink);color:#fff;text-decoration:none;margin-bottom:var(--gap)}
+.yt-banner b{font-size:15.5px}
+.yt-banner small{display:block;color:rgba(255,255,255,.7);font-size:12.5px}
+.yt-banner .yt{width:44px;height:44px;border-radius:50%;background:#ff0033;display:grid;place-items:center;flex-shrink:0}
+.yt-banner .yt svg{width:18px;height:18px;fill:#fff;margin-left:2px}
+.morebar{display:flex;justify-content:center;margin-top:var(--gap)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--gap)}
+.contact .dark p{color:rgba(245,245,247,.75)}
+.contact .big{display:block;font-family:var(--latin);font-size:clamp(28px,3.6vw,38px);font-weight:500;letter-spacing:.02em;text-decoration:none;color:#fff;margin:6px 0 2px}
+.contact .dark dl.info div{border-color:rgba(255,255,255,.12)}
+.contact .dark dl.info dt{color:rgba(245,245,247,.55)}
+form .row{display:grid;gap:6px;margin-bottom:14px}
+form label,form legend{font-size:13px;font-weight:700}
+form input[type=text],form input[type=email],form input[type=tel],form textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.14);background:#fbfbfd;color:var(--ink)}
+form textarea{min-height:130px;resize:vertical}
+form input:focus,form textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+fieldset{border:0;padding:0;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:var(--bg);cursor:pointer}
+.chips input{accent-color:var(--gold)}
+.req{color:#b3261e;font-size:11px;margin-left:4px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+
+/* footer */
+footer{margin-top:clamp(56px,8vw,100px);background:#111;color:rgba(245,245,247,.75);padding:44px 0 calc(32px + env(safe-area-inset-bottom));font-size:14px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+footer h5{color:#fff;margin:0 0 12px;font-family:var(--latin);font-size:12px;font-weight:500;letter-spacing:.16em}
+footer address{font-style:normal;line-height:1.9}
+footer .brand{margin-bottom:14px}
+.copy{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(245,245,247,.5)}
+@media (max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- card viewer ---------- */
+.viewer{position:fixed;left:0;right:0;bottom:0;top:var(--nav-h);z-index:90;display:none;align-items:center;justify-content:center;padding:16px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))}
+.viewer.on{display:flex}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);opacity:0;transition:opacity .38s var(--ease)}
+.viewer.shown .scrim{opacity:1}
+.sheet{position:relative;z-index:1;width:min(600px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-radius:24px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);will-change:transform;-webkit-overflow-scrolling:touch;outline:0}
+.sheet.photo{width:min(980px,100%)}
+.sheet .media{position:relative;background:#e8e8ed}
+.sheet .media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.sheet .media img.fit{aspect-ratio:auto;max-height:calc(100svh - var(--nav-h) - 170px);object-fit:contain;background:#111}
+.sheet .media .art{aspect-ratio:16/9}
+.sheet .media .art .gl{font-size:clamp(34px,8vw,60px)}
+.sheet .media .frame{position:relative;aspect-ratio:16/9;background:#000}
+.sheet .media .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sheet .media .bigplay{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);cursor:pointer;display:grid;place-items:center;transition:transform .2s var(--ease),background .2s}
+.sheet .media .bigplay:hover{transform:scale(1.07);background:#ff0033}
+.sheet .media .bigplay svg{width:26px;height:26px;fill:#fff;margin-left:4px}
+/* close button: always on the top-right of THIS card's photo */
+.x{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.25);transition:background .2s,transform .2s var(--ease)}
+.x:hover{background:rgba(0,0,0,.75);transform:scale(1.06)}
+.x svg{width:18px;height:18px}
+.sheet .content{padding:22px 26px 26px}
+.sheet .content .k{font-family:var(--latin);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.sheet h3{font-size:clamp(22px,3.4vw,28px);line-height:1.4;margin:4px 0 12px}
+.sheet .content p{margin:0 0 12px;font-size:15.5px;color:#3a3a3c}
+.sheet .content .ul{margin:4px 0 12px;font-size:15px}
+.sheet .content table.price{margin:4px 0 12px}
+.sheet .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sheet .btns[hidden]{display:none}
+.sheet .count{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.16);transition:width .3s var(--ease),background .3s}
+.dots i.on{width:18px;border-radius:3px;background:var(--gold)}
+.grab{display:none}
+.arrow{position:fixed;top:calc(50% + var(--nav-h)/2);z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px -12px rgba(0,0,0,.45);transition:transform .2s var(--ease),opacity .2s}
+.arrow:hover{transform:scale(1.07)}
+.arrow[disabled]{opacity:0;pointer-events:none}
+.arrow svg{width:22px;height:22px}
+.arrow.prev{left:max(20px,calc(50% - var(--half,300px) - 80px))}
+.arrow.next{right:max(20px,calc(50% - var(--half,300px) - 80px))}
+@media (max-width:760px){
+  .arrow{display:none}
+  .viewer{padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+  .grab{display:block;position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:rgba(255,255,255,.8);box-shadow:0 0 6px rgba(0,0,0,.25);z-index:3}
+  .sheet .content{padding:18px 18px 22px}
+  .x{top:10px;right:10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ===== HIROSE STUDIO theme: square-cornered, editorial "photo book" look (distinct from silverfoxpro.com) ===== */
+:root{--bg:#f2f0ea;--paper:#fbfaf6;--ink:#1a1a1a;--muted:#6b6860;--line:rgba(26,26,26,.14);--radius:0;--radius-sm:0}
+body{background:var(--bg)}
+.nav{background:rgba(251,250,246,.9);border-bottom:1px solid var(--line)}
+.links a{border-radius:0;position:relative}
+.links a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s var(--ease)}
+.links a:hover{background:none}
+.links a:hover::after{transform:scaleX(1)}
+.btn,.nav .btn{border-radius:0;letter-spacing:.06em;font-weight:500}
+.icon-btn{border-radius:0;background:transparent;border:1px solid var(--line)}
+.hero .pause{border-radius:0}
+.kick{display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:32px;height:1px;background:var(--gold)}
+h2{font-family:var(--mincho);font-weight:700;letter-spacing:.04em}
+h3.sub{font-family:var(--mincho);letter-spacing:.04em;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lead{letter-spacing:.04em}
+/* cards: square corners, hairline frame instead of floating shadows */
+.card,.tile,.card.tile{border-radius:0;box-shadow:none;border:1px solid var(--line);background:var(--paper)}
+@media (hover:hover){.card:hover{transform:none;box-shadow:none;border-color:var(--gold)}.card:hover .ph img{transform:scale(1.05)}}
+.card h4{font-family:var(--mincho);font-weight:700;letter-spacing:.03em}
+.card .k{letter-spacing:.22em}
+.card .more::after{border-radius:0;background-color:transparent;border:1px solid var(--line)}
+.play{border-radius:0}
+.cat{border:0}
+.cat.dark .ico{border-radius:0}
+.cat .lbl b{font-family:var(--mincho);letter-spacing:.06em}
+.art::before{width:auto;aspect-ratio:auto;border-radius:0;inset:10px;right:10px;top:10px;border:1px solid var(--o,rgba(255,255,255,.28))}
+.art .gl.jp{letter-spacing:.12em}
+.t-sand{--c:#e6e1d3}
+.panel{border-radius:0;box-shadow:none;border:1px solid var(--line);background:var(--paper)}
+.panel.dark{border-color:var(--ink)}
+.panel h4{font-family:var(--mincho);letter-spacing:.04em}
+.ul li::before{border-radius:0;width:6px;height:6px}
+.yt-banner{border-radius:0}
+.yt-banner .yt{border-radius:0}
+form input[type=text],form input[type=email],form input[type=tel],form textarea{border-radius:0;background:#fff}
+.chips label{border-radius:0;border:1px solid var(--line);background:#fff}
+/* viewer */
+.sheet{border-radius:0;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.x{border-radius:0}
+.arrow{border-radius:0}
+.sheet .media .bigplay{border-radius:0}
+.dots i,.dots i.on{border-radius:0}
+.sheet h3{font-family:var(--mincho);letter-spacing:.03em}
+</style>
+
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="株式会社ヒロセ・スタジオ トップへ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.2v27.6M26.5 6.2v27.6M13.5 20h13" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="wm"><b>HIROSE</b> <span>STUDIO</span></span>
+    </a>
+    <ul class="links">
+      <li><a href="#drone">ドローン撮影</a></li>
+      <li><a href="#movie">映像制作</a></li>
+      <li><a href="#photo">写真</a></li>
+      <li><a href="#graphic">グラフィック</a></li>
+      <li><a href="#ebook">電子ブック</a></li>
+      <li><a href="#company">会社概要</a></li>
+    </ul>
+    <div class="actions">
+      <a class="icon-btn" href="tel:0429624868" aria-label="電話をかける 04-2962-4868"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <a class="btn btn-gold" href="#contact">お問い合わせ</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="メニュー">
+  <a href="#drone">ドローン撮影<small>DRONE</small></a>
+  <a href="#movie">映像制作<small>MOVIES</small></a>
+  <a href="#photo">写真<small>PHOTO</small></a>
+  <a href="#graphic">グラフィック<small>GRAPHIC</small></a>
+  <a href="#ebook">電子ブック<small>DIGITAL BOOKS</small></a>
+  <a href="#company">会社概要<small>COMPANY</small></a>
+  <a href="#contact">お問い合わせ<small>CONTACT</small></a>
+</nav>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-label="メインビジュアル">
+  <video id="heroVideo" autoplay muted playsinline preload="metadata" aria-hidden="true">
+    <source src="/wp-content/uploads/2026/09/シーケンス-02_6.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <p class="eyebrow en">Convey through imagery</p>
+    <h1>イメージで<br>伝える。</h1>
+    <p>その人、その会社、その場所が持つ本来の魅力を見つけ、光や空気感まで丁寧にすくい取る。ヒロセスタジオは、写真と映像の力で、伝えたい価値をより鮮明に、より印象的に届けます。</p>
+    <div class="cta">
+      <a class="btn btn-light" href="#works">サービスを見る</a>
+      <a class="btn btn-gold" href="#contact">見積もり・ご相談</a>
+    </div>
+  </div>
+  <button class="pause" id="heroPause" aria-label="動画を一時停止"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+</section>
+
+<!-- ================= WORKS (services) ================= -->
+<section class="block tight" id="works">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kick">Works</span>
+      <h2>ポテンシャルを120％伝える</h2>
+    </div>
+    <div class="grid g6 reveal">
+      <button class="card cat" data-group="svc" data-link="#drone" data-link-label="ドローン撮影の詳細を見る">
+        <div class="ph"><img src="/wp-content/uploads/2021/01/o1.jpg" alt="ドローン空撮の作例" loading="lazy" decoding="async"></div>
+        <div class="lbl"><small class="en">Drone</small><b>ドローン</b></div>
+        <div class="detail" data-title="ドローン撮影" data-k="Drone"><p>ドローン撮影に関するご案内です。無人航空機操縦士 国家資格一等（基本・夜間・目視外・25kg以上の限定解除）を取得。2014年から空撮を手がけ、CMやTV番組など数々の実績があります。</p><p>料金は BASIC ¥50,000 から（交通費・消費税別途）。</p></div>
+      </button>
+      <button class="card cat" data-group="svc" data-link="#movie" data-link-label="映像制作の詳細を見る">
+        <div class="ph"><img src="/wp-content/uploads/2021/01/MUSE.jpg" alt="所沢市民文化センターMUSEの映像" loading="lazy" decoding="async"></div>
+        <div class="lbl"><small class="en">Movies</small><b>映像制作</b></div>
+        <div class="detail" data-title="映像制作" data-k="Movies"><p>通常撮影＋ドローンを使用して伝わる映像を。自治体のPR映像、企業紹介・求人動画、竣工動画、CMなどの制作実績をご覧いただけます。</p></div>
+      </button>
+      <button class="card cat" data-group="svc" data-link="#photo" data-link-label="写真の詳細を見る">
+        <div class="ph"><img src="/wp-content/uploads/2025/03/IMGL8686-scaled.jpg" alt="ゴルフ競技の写真" loading="lazy" decoding="async"></div>
+        <div class="lbl"><small class="en">Photo</small><b>写真</b></div>
+        <div class="detail" data-title="写真" data-k="Photo"><p>竣工写真や商品・人物撮影、あらゆる撮影に対応します。</p></div>
+      </button>
+      <button class="card cat" data-group="svc" data-link="#graphic" data-link-label="グラフィックの詳細を見る">
+        <div class="ph"><img src="/wp-content/uploads/2024/06/honda1-724x1024.jpg" alt="ホンダフライングクラブ様 パンフレット" loading="lazy" decoding="async"></div>
+        <div class="lbl"><small class="en">Graphic</small><b>グラフィック</b></div>
+        <div class="detail" data-title="グラフィック" data-k="Graphic"><p>ロゴデザインやポスターやページ物の印刷まで幅広く対応します。</p></div>
+      </button>
+      <button class="card cat" data-group="svc" data-link="#ebook" data-link-label="電子ブックの詳細を見る">
+        <div class="ph"><img src="/wp-content/uploads/2026/06/20266月メニューめくる-1-215x300.jpg" alt="電子ブックのサンプル（tea break.M メニュー）" loading="lazy" decoding="async"></div>
+        <div class="lbl"><small class="en">Digital books</small><b>電子ブック</b></div>
+        <div class="detail" data-title="電子ブック" data-k="Digital books"><p>PDFから電子ブックを制作します。あらゆるデバイスから、本をめくるような感覚で閲覧できます。1〜10ページ ¥2,750（税込）から。</p></div>
+      </button>
+      <button class="card cat dark" data-group="svc" data-link="#contact" data-link-label="お問い合わせフォームへ">
+        <div class="ph"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></span></div>
+        <div class="lbl"><small class="en">Contact</small><b>お問い合わせ</b></div>
+        <div class="detail" data-title="お問い合わせ・ご相談" data-k="Contact"><p>見積もり依頼・制作依頼・その他のお問い合わせなど、まずはどんなことでもお気軽にご相談ください。</p><p>TEL <a href="tel:0429624868">04-2962-4868</a>　FAX 04-2965-0430<br>MAIL <a href="mailto:pshirose75@gmail.com">pshirose75@gmail.com</a></p></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DRONE ================= -->
+<section class="block" id="drone">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kick">Drone</span>
+      <h2>ドローン撮影</h2>
+      <p>2014年よりドローン空撮を開始。CMやTV番組など数々の番組で実績を積んで来ました。</p>
+    </div>
+
+    <div class="grid g3 lg reveal">
+      <button class="card" data-group="drone">
+        <div class="ph"><img src="/wp-content/uploads/2026/06/mujin-1.png" alt="無人航空機操縦士 一等 技能証明" loading="lazy" decoding="async"></div>
+        <div class="body"><span class="k">News</span><h4>無人航空機操縦士 一等の資格を取得しました</h4><p>基本・目視外・夜間・25kg以上、すべての限定を解除の資格です。</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="無人航空機操縦士　一等の資格を取得しました" data-k="News"><p><b>基本・目視外・夜間・２５kg以上</b><br>すべての限定を解除の資格です。</p></div>
+      </button>
+      <button class="card" data-group="drone">
+        <div class="ph"><img src="/wp-content/uploads/2021/08/IMG_7730-768x1024.jpg" alt="MATRICE600proにSONYα7Rを縦に設置した機体" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
+        <div class="body"><span class="k">Still photo</span><h4>MATRICE600pro＋SONYα7Rで最高画質のスチル写真</h4><p>約4200万画素。B全ポスターや展示会、マンションからの展望に。</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="MATRICE600pro＋SONYα7Rで最高画質のスチル写真" data-k="Still photo"><p>ご要望にお応えして、SONYα7Rを縦に設置することに成功しました。これによりトリミング無しで高画質画像を提供させていただきます。</p><p>MATRICE600pro+SONYα7Rで最高画質のスチル写真を撮影します。画像解像度は約4200万画素（7952×5304pixel)。B全サイズのポスターや展示会やマンションのからの展望に最適の効果を発揮します。</p></div>
+      </button>
+      <button class="card" data-group="drone">
+        <div class="ph"><img src="/wp-content/uploads/2021/01/o1.jpg" alt="ドローンで撮影したオーロラ（カナダ・イエローナイフ）" loading="lazy" decoding="async"></div>
+        <div class="body"><span class="k">Achievements</span><h4>実績：日本人初、オーロラをドローンで撮影</h4><p>2018年9月、カナダ・イエローナイフにて。NHK「いとしのオーロラ」</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="実績" data-k="Achievements"><p>2014年よりドローン空撮を開始。CMやTV番組など数々の番組で実績を積んで来ました。2018年９月、カナダのイエローナイフでは、日本人では初めてのオーロラをドローンで撮影することに成功しました。</p><p>（2018年NHK放映「いとしのオーロラ」）</p></div>
+      </button>
+      <button class="card" data-group="drone">
+        <div class="art t-ink"><span class="gl">LICENSE<small>所有ライセンス＆保険</small></span></div>
+        <div class="body"><span class="k">License &amp; insurance</span><h4>所有ライセンス＆保険</h4><p>国家資格一等／DJIスペシャリスト／陸上特殊無線3級／損害賠償保険 5億円</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="所有ライセンス＆保険" data-k="License &amp; insurance"><ul class="ul"><li>無人航空機操縦士　国家資格一等（基本・夜間・目視外・25Kg以上）</li><li>DJI スペシャリスト</li><li>陸上特殊無線3級</li><li>損害賠償保険　対人・対物　5億円</li></ul></div>
+      </button>
+      <button class="card" data-group="drone">
+        <div class="art t-sea"><span class="gl">AIRCRAFT<small>所有機体</small></span></div>
+        <div class="body"><span class="k">Aircraft</span><h4>所有機体</h4><p>DJI MATRICE600pro／MAVIC4pro／MAVIC3 pro／AVATA2</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="所有機体" data-k="Aircraft"><ul class="ul"><li>DJI MATRICE600pro</li><li>DJI MAVIC4pro</li><li>DJI MAVIC3 pro</li><li>DJI AVATA2</li></ul></div>
+      </button>
+      <button class="card" data-group="drone">
+        <div class="art t-gold"><span class="gl">MEDIA<small>主なTV CM ほかメディア履歴</small></span></div>
+        <div class="body"><span class="k">Media</span><h4>主なTV CM ほかメディア履歴</h4><p>ぶらタモリ、所さんの大変ですよ、東京タワー60周年記念映像 ほか</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="主なTV CM ほかメディア履歴" data-k="Media"><ul class="ul"><li>ぶらタモリ</li><li>所さんの大変ですよ</li><li>とんねるずの皆さんのおかげです</li><li>住友不動産CM</li><li>サマーランドCM</li><li>湘南の風ライブ</li><li>ヤクルトスワローズPR映像</li><li>addidas×NIGO</li><li>OKAMOTO’S　銀座屋上ライブ</li><li>東京タワー60周年記念映像</li><li>横浜マリンタワー100周年映像</li><li>東京都公園ライトアップイベント、他</li></ul></div>
+      </button>
+    </div>
+
+    <h3 class="sub reveal" id="drone-price">料金表<small>Price</small></h3>
+    <div class="grid g4 reveal">
+      <button class="card" data-group="price" data-link="#contact" data-link-label="このコースで相談する">
+        <div class="art t-sand"><span class="gl">¥50,000<small>BASIC</small></span></div>
+        <div class="body"><span class="k">Basic course</span><h4>写真データのみ必要!</h4><p>撮影対象１箇所・静止画20カット程度・拘束2時間以内</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="BASICコース　¥50,000" data-k="Basic course"><p><b>写真データのみ必要!</b></p><p>撮影対象１箇所で、動画は編集無しで基本的な動画撮影（上昇・下降・旋回・進入・後進）となります。静止画で20カット程度撮影します。拘束時間（２時間以内）</p><p class="note">交通費・消費税別途</p></div>
+      </button>
+      <button class="card" data-group="price" data-link="#contact" data-link-label="このコースで相談する">
+        <div class="art t-sand"><span class="gl">¥80,000<small>STANDARD</small></span></div>
+        <div class="body"><span class="k">Standard</span><h4>簡単なムービーを低料金で！</h4><p>撮影対象２箇所・静止画20カット程度・拘束3時間以内</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="STANDARDコース　¥80,000" data-k="Standard"><p><b>簡単なムービーを低料金で！</b></p><p>撮影対象２箇所で、動画は編集無しで基本的な動画撮影（上昇・下降・旋回・進入・後進）となります。静止画で20カット程度撮影します。拘束時間（3時間以内）</p><p class="note">交通費・消費税別途</p></div>
+      </button>
+      <button class="card" data-group="price" data-link="#contact" data-link-label="このコースで相談する">
+        <div class="art t-gold"><span class="gl">¥100,000<small>ADVANCE</small></span></div>
+        <div class="body"><span class="k">Advance</span><h4>写真も動画も撮りたい！</h4><p>半日（4時間）でディレクター様の指示通りに撮影</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="ADVANCEコース　¥100,000" data-k="Advance"><p><b>写真も動画も撮りたい！</b></p><p>拘束時間　半日(4時間）の中で、ディレクター様の指示通り写真・動画を撮影します。</p><p class="note">交通費・消費税別途</p></div>
+      </button>
+      <button class="card" data-group="price" data-link="#contact" data-link-label="このコースで相談する">
+        <div class="art t-ink"><span class="gl">¥150,000<small>PREMIUM</small></span></div>
+        <div class="body"><span class="k">Premium</span><h4>たっぷり空撮！</h4><p>撮影現場１箇所・１日（8時間）でディレクター様の指示通りに撮影</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="PREMIUMコース　¥150,000" data-k="Premium"><p><b>たっぷり空撮！</b></p><p>撮影現場１箇所・拘束時間　１日(８時間）の中で、ディレクター様の指示通り写真・動画を撮影します。</p><p class="note">交通費・消費税別途</p></div>
+      </button>
+    </div>
+    <p class="note reveal">（交通費・消費税別途）※使用する機体はDJI MAVIC4proまたはDJI MAVIC3を使用します。（DJI MATRICE600PROでの撮影は別途お見積りさせていただきます。）</p>
+
+    <div class="grid g2 stack-sm reveal" style="margin-top:var(--gap)">
+      <div class="panel">
+        <h4>料金に含まれるもの</h4>
+        <ul class="ul">
+          <li>国土交通省申請</li>
+          <li>地元警察への届け出、調整</li>
+          <li>ドローン情報基盤システム（DIPS)への届け出</li>
+          <li>地元航空局・空港などとの調整（調整不可能な場所もございます）</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>撮影のキャンセルなどに関して</h4>
+        <p style="margin:0;font-size:14.5px">通常（日程に余裕がある場合）は予定日を２日間おさえていただき、撮影２４時間前に決行するか延期するかを決定していただきます。（この時点でキャンセルの場合キャンセル料はかかりません）現場に到着してからのキャンセルは、撮影料金の30%を申し受けます。ただし現場に到着後強風などで弊社が飛行不可能と判断した場合キャンセル料はかかりません。</p>
+      </div>
+    </div>
+
+    <h3 class="sub reveal">空撮ギャラリー<small>Aerial gallery</small></h3>
+    <div class="grid g5 reveal">
+      <button class="card tile" data-group="aerial" data-fit><div class="ph"><img src="/wp-content/uploads/2021/01/o1.jpg" alt="空撮写真 1" loading="lazy" decoding="async"></div><div class="detail" data-title="空撮ギャラリー" data-k="Aerial"></div></button>
+      <button class="card tile" data-group="aerial" data-fit><div class="ph"><img src="/wp-content/uploads/2021/01/05.jpg" alt="空撮写真 2" loading="lazy" decoding="async"></div><div class="detail" data-title="空撮ギャラリー" data-k="Aerial"></div></button>
+      <button class="card tile" data-group="aerial" data-fit><div class="ph"><img src="/wp-content/uploads/2021/01/04.jpg" alt="空撮写真 3" loading="lazy" decoding="async"></div><div class="detail" data-title="空撮ギャラリー" data-k="Aerial"></div></button>
+      <button class="card tile" data-group="aerial" data-fit><div class="ph"><img src="/wp-content/uploads/2021/01/03.jpg" alt="空撮写真 4" loading="lazy" decoding="async"></div><div class="detail" data-title="空撮ギャラリー" data-k="Aerial"></div></button>
+      <button class="card tile" data-group="aerial" data-fit><div class="ph"><img src="/wp-content/uploads/2021/01/02.jpg" alt="空撮写真 5" loading="lazy" decoding="async"></div><div class="detail" data-title="空撮ギャラリー" data-k="Aerial"></div></button>
+      <button class="card tile" data-group="aerial" data-fit><div class="ph"><img src="/wp-content/uploads/2021/01/07.jpg" alt="空撮写真 6" loading="lazy" decoding="async"></div><div class="detail" data-title="空撮ギャラリー" data-k="Aerial"></div></button>
+      <button class="card tile" data-group="aerial" data-fit><div class="ph"><img src="/wp-content/uploads/2021/08/IMG_7729-1-768x1024.jpg" alt="SONYα7Rを縦に設置した機体" loading="lazy" decoding="async"></div><div class="detail" data-title="SONYα7Rを縦に設置" data-k="Aircraft"></div></button>
+      <button class="card tile" data-group="aerial" data-fit><div class="ph"><img src="/wp-content/uploads/2021/08/IMG_7728-768x1024.jpg" alt="MATRICE600pro 機体" loading="lazy" decoding="async"></div><div class="detail" data-title="MATRICE600pro" data-k="Aircraft"></div></button>
+      <a class="card cat dark" href="#contact" style="text-decoration:none"><div class="ph"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/></svg></span></div><div class="lbl"><small class="en">Contact</small><b>空撮のご相談</b></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOVIE ================= -->
+<section class="block" id="movie">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kick">Movies</span>
+      <h2>映像制作</h2>
+      <p>通常撮影＋ドローンを使用して伝わる映像を。カードを開くとその場で映像をご覧いただけます。</p>
+    </div>
+    <a class="yt-banner reveal" href="https://www.youtube.com/channel/UCRNEsJGvAHX1CzIWx7i1UGw" target="_blank" rel="noopener">
+      <span><b>HIROSE STUDIO YOUTUBE CHANNEL</b><small>こちらもご覧ください</small></span>
+      <span class="yt"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    </a>
+    <div class="grid g4 reveal" id="movieGrid"></div>
+  </div>
+</section>
+
+<!-- ================= PHOTO ================= -->
+<section class="block" id="photo">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kick">Photo</span>
+      <h2>写真撮影</h2>
+      <p>竣工写真や商品・人物撮影、あらゆる撮影に対応します。</p>
+    </div>
+    <h3 class="sub reveal" style="margin-top:0">SPORTS (GOLF)<small>Sports</small></h3>
+    <div class="grid g5 reveal" id="golfGrid"></div>
+    <h3 class="sub reveal">GALLERY (private)<small>Gallery</small></h3>
+    <div class="grid g5 reveal" id="galleryGrid"></div>
+    <div class="morebar"><button class="btn btn-ghost" id="moreGallery">すべての写真を見る</button></div>
+  </div>
+</section>
+
+<!-- ================= GRAPHIC ================= -->
+<section class="block" id="graphic">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kick">Graphic</span>
+      <h2>グラフィック</h2>
+      <p>パンフレットやポスターなど印刷物の制作も行っております。カードを開くと、内容を電子ブックでご覧になれます。</p>
+    </div>
+    <div class="grid g3 sm reveal">
+      <button class="card tile poster" data-group="graphic" data-link="https://saas.actibookone.com/content/detail?param=eyJjb250ZW50TnVtIjo0NTMxNTl9&amp;detailFlg=1&amp;pNo=1" data-link-label="電子ブックで見る" data-ext>
+        <div class="ph"><img src="/wp-content/uploads/2024/06/honda1-724x1024.jpg" alt="ホンダフライングクラブ様 パンフレット表紙" loading="lazy" decoding="async"></div>
+        <div class="body"><h4>ホンダフライングクラブ様</h4><p>A4サイズ　観音開き</p></div>
+        <div class="detail" data-title="ホンダフライングクラブ様" data-k="Pamphlet"><p>A4サイズ　観音開き</p></div>
+      </button>
+      <button class="card tile poster" data-group="graphic" data-link="https://saas.actibookone.com/content/detail?param=eyJjb250ZW50TnVtIjozMzM2MTd9&amp;detailFlg=1&amp;pNo=1" data-link-label="電子ブックで見る" data-ext>
+        <div class="ph"><img src="/wp-content/uploads/2024/06/menu-e1789825994469-705x1024.jpg" alt="tea break.M様 メニュー表紙" loading="lazy" decoding="async"></div>
+        <div class="body"><h4>tea break.M様</h4><p>A4サイズ　8ページ</p></div>
+        <div class="detail" data-title="tea break.M様" data-k="Menu"><p>A4サイズ　8ページ</p></div>
+      </button>
+      <button class="card tile poster" data-group="graphic" data-link="https://saas.actibookone.com/content/detail?param=eyJjb250ZW50TnVtIjozNzM1MTF9&amp;detailFlg=1&amp;pNo=1" data-link-label="電子ブックで見る" data-ext>
+        <div class="ph"><img src="/wp-content/uploads/2024/06/10.30企業支援ハンドブック1-722x1024.jpg" alt="所沢市様 企業支援ハンドブック表紙" loading="lazy" decoding="async"></div>
+        <div class="body"><h4>所沢市様</h4><p>A5サイズ　24ページ</p></div>
+        <div class="detail" data-title="所沢市様" data-k="Handbook"><p>A5サイズ　24ページ</p></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= E-BOOK ================= -->
+<section class="block" id="ebook">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kick">Digital books</span>
+      <h2>電子ブックで課題解決！</h2>
+      <p>ペーパーレス化したい！　コストを削減したい！　業務を効率化させたい！　にお応えします。</p>
+    </div>
+    <div class="card feature reveal" data-group="ebook-about" role="button" tabindex="0" data-link="http://pshirose75.hippy.jp/teabreak.mmenu/" data-link-label="実際の電子ブックを見る" data-ext>
+      <div class="ph"><img src="/wp-content/uploads/2026/06/20266月メニューめくる-1-215x300.jpg" alt="電子ブックのサンプル（メニュー表紙）" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+      <div class="body">
+        <span class="k">About book</span>
+        <h4>電子ブックとは？</h4>
+        <p>PDFやjpgから作成した電子BOOKは、あらゆるデバイスからアクセス可能、まるで本をめくっている様な感覚で閲覧できます。さらにページ内に画像・映像などのリンクを貼り付けたり、PDFではできないアクセス解析による分析が可能、自治体様・会社のカタログや飲食店のメニュー、学校案内、個人の作品集などで使える便利なツールです。</p>
+        <span class="more">実際の電子ブックを見る</span>
+      </div>
+      <div class="detail" data-title="電子ブックとは？" data-k="About book"><p>PDFやjpgから作成した電子BOOKは、あらゆるデバイスからアクセス可能、まるで本をめくっている様な感覚で閲覧できます。さらにページ内に画像・映像などのリンクを貼り付けたり、PDFではできないアクセス解析による分析が可能、自治体様・会社のカタログや飲食店のメニュー、学校案内、個人の作品集などで使える便利なツールです。</p><p>下のボタンから実際の電子ブックがご覧になれます。</p></div>
+    </div>
+
+    <h3 class="sub reveal">製作の流れ<small>Flow</small></h3>
+    <div class="grid g6 reveal">
+      <button class="card" data-group="flow"><div class="art t-sand"><span class="gl">01</span></div><div class="body"><h4>問い合わせ</h4></div><div class="detail" data-title="① 問い合わせ" data-k="Flow"><p>問い合わせフォームより、ページ数などご相談ください。無料サンプルもお作りします。</p></div></button>
+      <button class="card" data-group="flow"><div class="art t-sand"><span class="gl">02</span></div><div class="body"><h4>お見積り</h4></div><div class="detail" data-title="② お見積り" data-k="Flow"><p>お見積書を送付させていただきます。</p></div></button>
+      <button class="card" data-group="flow"><div class="art t-sand"><span class="gl">03</span></div><div class="body"><h4>PDF送信</h4></div><div class="detail" data-title="③ PDF送信" data-k="Flow"><p>PDFをご用意いただき、ファイル便などでお送りください。</p></div></button>
+      <button class="card" data-group="flow"><div class="art t-gold"><span class="gl">04</span></div><div class="body"><h4>納品</h4></div><div class="detail" data-title="④ 納品" data-k="Flow"><p>一式が収められたホルダーをZIP形式で納品させて頂きます。</p></div></button>
+      <button class="card" data-group="flow"><div class="art t-gold"><span class="gl">05</span></div><div class="body"><h4>ご使用</h4></div><div class="detail" data-title="⑤ ご使用" data-k="Flow"><p>URLをホームページに貼り付けたり、QRコードで共有したり。ご活用ください。</p></div></button>
+      <button class="card" data-group="flow"><div class="art t-ink"><span class="gl">06</span></div><div class="body"><h4>更新</h4></div><div class="detail" data-title="⑥ 更新" data-k="Flow"><p>内容の改定があったときにURLをそのままで低料金で更新できます。</p></div></button>
+    </div>
+
+    <h3 class="sub reveal">料金表<small>Price</small></h3>
+    <div class="grid g2 stack-sm reveal">
+      <div class="panel">
+        <h4>電子ブック 基本料金</h4>
+        <table class="price">
+          <thead><tr><th scope="col">ページ数</th><th scope="col">価格（税込み料金）</th></tr></thead>
+          <tbody>
+            <tr><td>1〜10P</td><td class="num">¥2,500 <small>（¥2,750）</small></td></tr>
+            <tr><td>11〜20P</td><td class="num">¥3,000 <small>（¥3,500）</small></td></tr>
+            <tr><td>21〜30P</td><td class="num">¥3,500 <small>（¥3,850）</small></td></tr>
+            <tr><td>31〜50P</td><td class="num">¥4,000 <small>（¥4,400）</small></td></tr>
+            <tr><td>51〜100P</td><td class="num">¥8,000 <small>（¥8,800）</small></td></tr>
+            <tr><td>101〜200P</td><td class="num">¥15,000 <small>（¥16,500）</small></td></tr>
+          </tbody>
+        </table>
+        <p class="note">※HTML５で作成いたします。指定のサーバーにて運用することを前提としております。<br>※弊社サーバーで運用するアクセスログを管理することも可能ですのでお問い合わせください。<br>※文字情報が埋め込まれたPDFでの入稿をお願いします。</p>
+      </div>
+      <div class="panel">
+        <h4>電子ブック（ACTIBOOK） オプション料金</h4>
+        <table class="price">
+          <thead><tr><th scope="col">オプション項目</th><th scope="col">価格（税込み）</th><th scope="col">概要</th></tr></thead>
+          <tbody>
+            <tr><td>目次設定（１箇所）</td><td class="num">¥200 <small>（¥220）</small></td><td>新たに文字情報を目次項目として追加します。</td></tr>
+            <tr><td>リンク設定（１箇所）</td><td class="num">¥800 <small>（¥880）</small></td><td>任意の場所に動画や、音声ファイルをリンク、画面上で再生されます。※リンクファイルの合計は300MBまでとなります。</td></tr>
+            <tr><td>アクセスログ解析</td><td class="num">¥10,000 <small>（¥11,000）</small></td><td>公開したブックのアクセス数やログを解析して今後の活動に役立てます。</td></tr>
+            <tr><td>最初から作成</td><td class="num">¥10,000〜</td><td>作成の仕方がわからない、作成からお願いしたいなど、お任せください。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPANY ================= -->
+<section class="block" id="company">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kick">Company</span>
+      <h2>会社概要</h2>
+    </div>
+    <div class="card feature reveal" data-group="company" role="button" tabindex="0">
+      <div class="ph"><img src="/wp-content/uploads/elementor/thumbs/HIROSE-scaled-p0rcchekoa2fyqwzkgcuiqh4dklla006wqqe0turn4.jpg" alt="代表取締役 広瀬 欣也" loading="lazy" decoding="async" style="object-position:28% 30%"></div>
+      <div class="body">
+        <span class="k">Message</span>
+        <h4>「一枚の写真」が持つ可能性を信じて</h4>
+        <p>ただ綺麗に撮るだけでなく、その写真を見た人がどう感じるか、どう行動するか。私たちは、常に「目的を達成するためのビジュアル制作」を大切にしています。</p>
+        <span class="more">メッセージを読む</span>
+      </div>
+      <div class="detail" data-title="「一枚の写真」が持つ可能性を信じて" data-k="Message"><p>ただ綺麗に撮るだけでなく、その写真を見た人がどう感じるか、どう行動するか。私たちは、常に「目的を達成するためのビジュアル制作」を大切にしています。</p><p>企業・個人のブランディング、Webサイトリニューアルに伴う撮影など、まずはどんなことでもお気軽にご相談ください。皆様のビジネスと想いに、確かな撮影技術でお応えいたします。</p></div>
+    </div>
+
+    <div class="grid g3 lg reveal" style="margin-top:var(--gap)">
+      <button class="card" data-group="company">
+        <div class="art t-ink"><span class="gl">1963<small>会社履歴</small></span></div>
+        <div class="body"><span class="k">History</span><h4>会社履歴</h4><p>1963年 入間市で写真店を創業。2014年 ドローン空撮業務を開始。</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="会社履歴" data-k="History"><p>1963年　元陸上自衛隊　写真中隊所属の広瀬 学（先代）が入間市下藤沢（現在の東藤沢）にて写真店を創業、その後スタジオを併設し記念写真撮影業務を開始。</p><p>90年代前半DPEの機械を導入し現像〜プリント業務を開始。現代表取締役の広瀬欣也が入社、４×５カメラでの建築竣工写真業務をはじめ企業案件が徐々に増え始める。</p><p>90年代後半、MACを大型プリンターを導入しDTP業務を本格的に始める。</p><p>2014年　小型無人航空機（ドローン）を導入し空撮業務を始める。</p></div>
+      </button>
+      <button class="card" data-group="company">
+        <div class="art t-gold"><span class="gl jp">概要<small>COMPANY</small></span></div>
+        <div class="body"><span class="k">Overview</span><h4>会社概要</h4><p>2015年 株式会社ヒロセ・スタジオ創立。資本金 1,000,000円</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="会社概要" data-k="Overview"><dl class="info"><div><dt>1963年</dt><dd>写真スタジオひろせ開業（先代：広瀬 学）</dd></div><div><dt>2015年</dt><dd>株式会社ヒロセ・スタジオ創立（代表取締役：広瀬 欣也）</dd></div><div><dt>資本金</dt><dd>1,000,000円</dd></div><div><dt>本社</dt><dd>〒359-1141 埼玉県所沢市小手指町1-25-1-1008</dd></div><div><dt>IRUMA STUDIO</dt><dd>〒358-0012 埼玉県入間市東藤沢3-14-3</dd></div></dl></div>
+      </button>
+      <button class="card" data-group="company">
+        <div class="art t-sea"><span class="gl jp">代表<small>PROFILE</small></span></div>
+        <div class="body"><span class="k">Profile</span><h4>代表者プロフィール</h4><p>広瀬 欣也（ひろせ きんや）　無人航空機１等（限定解除）・２級船舶免許</p><span class="more">詳しく</span></div>
+        <div class="detail" data-title="代表者プロフィール" data-k="Profile"><dl class="info"><div><dt>名前</dt><dd>広瀬 欣也（ひろせ きんや）</dd></div><div><dt>生年月日</dt><dd>1964.7.5</dd></div><div><dt>最終学歴</dt><dd>東京工芸大学短期大学部 写真応用課</dd></div><div><dt>趣味</dt><dd>ゴルフ（元研修生）</dd></div><div><dt>資格</dt><dd>無人航空機 １等（限定解除）・２級船舶免許</dd></div></dl></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kick">Contact</span>
+      <h2>どうぞお気軽に<br>お問い合わせ・ご相談ください</h2>
+    </div>
+    <div class="contact reveal">
+      <div class="panel dark">
+        <p style="margin:0">お電話でのお問い合わせ</p>
+        <a class="big" href="tel:0429624868">04-2962-4868</a>
+        <p style="margin:0 0 18px;font-size:13px">タップで発信できます</p>
+        <dl class="info">
+          <div><dt>FAX</dt><dd>04-2965-0430</dd></div>
+          <div><dt>MAIL</dt><dd><a href="mailto:pshirose75@gmail.com" style="color:#fff">pshirose75@gmail.com</a></dd></div>
+          <div><dt>本社</dt><dd>〒359-1141<br>埼玉県所沢市小手指町1-25-1-1008<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%89%80%E6%B2%A2%E5%B8%82%E5%B0%8F%E6%89%8B%E6%8C%87%E7%94%BA1-25-1" target="_blank" rel="noopener" style="color:#d9cf86">地図を開く</a></dd></div>
+          <div><dt>IRUMA STUDIO</dt><dd>〒358-0012<br>埼玉県入間市東藤沢3-14-3<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%85%A5%E9%96%93%E5%B8%82%E6%9D%B1%E8%97%A4%E6%B2%A23-14-3" target="_blank" rel="noopener" style="color:#d9cf86">地図を開く</a></dd></div>
+        </dl>
+      </div>
+      <form class="panel" id="contactForm" novalidate>
+        <h4>お問い合わせフォーム</h4>
+        <fieldset>
+          <legend>お問い合わせ内容</legend>
+          <div class="chips">
+            <label><input type="radio" name="type" value="見積もり依頼" checked> 見積もり依頼</label>
+            <label><input type="radio" name="type" value="制作依頼"> 制作依頼</label>
+            <label><input type="radio" name="type" value="その他お問い合わせ"> その他お問い合わせ</label>
+          </div>
+        </fieldset>
+        <div class="row"><label for="f-org">会社・組織名</label><input type="text" id="f-org" name="org" autocomplete="organization"></div>
+        <div class="row"><label for="f-name">ご担当者様<span class="req">必須</span></label><input type="text" id="f-name" name="name" placeholder="お名前" autocomplete="name" required></div>
+        <div class="row"><label for="f-mail">メールアドレス<span class="req">必須</span></label><input type="email" id="f-mail" name="mail" placeholder="MAIL" autocomplete="email" required></div>
+        <div class="row"><label for="f-tel">お電話番号</label><input type="tel" id="f-tel" name="tel" placeholder="TEL" autocomplete="tel"></div>
+        <div class="row"><label for="f-msg">ご相談内容<span class="req">必須</span></label><textarea id="f-msg" name="msg" placeholder="ご相談内容をご記入ください" required></textarea></div>
+        <button class="btn btn-gold" type="submit" style="width:100%">メッセージを送る</button>
+        <p class="note" id="formNote">送信ボタンを押すと、入力内容が入ったメールが作成されます（お使いのメールアプリが開きます）。</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="トップへ戻る">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.2v27.6M26.5 6.2v27.6M13.5 20h13" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="wm"><b>HIROSE</b> <span>STUDIO</span></span>
+        </a>
+        <address>株式会社ヒロセ・スタジオ<br>〒359-1141 埼玉県所沢市小手指町1-25-1-1008<br><b style="color:#fff">IRUMA STUDIO</b><br>〒358-0012 埼玉県入間市東藤沢3-14-3<br>TEL <a href="tel:0429624868">04-2962-4868</a>　FAX 04-2965-0430<br>MAIL <a href="mailto:pshirose75@gmail.com">pshirose75@gmail.com</a></address>
+      </div>
+      <div>
+        <h5>MENU</h5>
+        <ul>
+          <li><a href="#top">HOME</a></li>
+          <li><a href="#drone">ドローン撮影</a></li>
+          <li><a href="#movie">映像制作</a></li>
+          <li><a href="#photo">写真</a></li>
+          <li><a href="#graphic">グラフィック</a></li>
+          <li><a href="#ebook">電子ブック</a></li>
+          <li><a href="#company">会社概要＆お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>SNS</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/kinya.hirose/?hl=ja" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/kinya.hirose.1?locale=ja_JP" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.youtube.com/channel/UCRNEsJGvAHX1CzIWx7i1UGw" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">2026 hirosestudio © All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- card viewer -->
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <button class="arrow prev" id="prev" aria-label="前のカード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <article class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="vTitle" tabindex="-1">
+    <div class="media" id="vMedia"></div>
+    <div class="content">
+      <span class="k" id="vKicker"></span>
+      <h3 id="vTitle"></h3>
+      <div id="vBody"></div>
+      <div class="btns" id="vBtns"></div>
+      <div class="count"><span id="vCount"></span><span class="dots" id="vDots"></span></div>
+    </div>
+  </article>
+  <button class="arrow next" id="next" aria-label="次のカード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const U='/wp-content/uploads/';
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // ---------- movie works (from the existing site) ----------
+  const MOVIES=[
+    ['所沢市の保全緑地','2023/06/YOTUBEタイトル.jpg','fPOamSWCsA8',['クライアント：所沢市・みどり自然課','公開：2023年5月','撮影（地上・ドローン）・編集']],
+    ['所沢市民文化センター　MUSE','2021/01/MUSE.jpg','afxvW80Pmig',['クライアント：公益財団法人所沢市文化振興事業団','公開：2020年8月　更新2023年３月','撮影（地上・ドローン）・編集']],
+    ['きてみて狭山丘陵','2020/11/kitemite.jpg','P9eykP9sRpw',[]],
+    ['所沢市紹介映像','2021/01/cool.jpg','WHUfXtnDzaI',['クライアント：KADOKAWA/所沢市','リリース：2017年12月','映像・ドローン・編集：広瀬 欣也（株式会社ヒロセ・スタジオ)']],
+    ['山梨県　昇仙峡　PR動画','2021/01/スクリーンショット-2021-01-02-13.17.29.jpg','pFLTEjJYbuw',['クライアント：英雅堂グループ','公開：2015年3月','映像・ドローン・編集：広瀬 欣也（株式会社ヒロセ・スタジオ)']],
+    ['カントーカセイ株式会社','2024/11/kantokasei.jpg','r_QoAeEmMcc',[]],
+    ['秩父機械電気工業会','2023/06/スクリーンショット-2023-06-23-14.34.27.png','WRHGVwNdkvc',[]],
+    ['長青寺PR動画','2021/08/choseiji.jpg','K_H5QL_C-2Y',[]],
+    ['株式会社タカヤマ　求人動画','2021/01/スクリーンショット-2021-01-02-13.16.13.jpg','lDyNvAGxhiM',['クライアント：株式会社タカヤマ','公開：2019年3月','映像・ドローン・編集']],
+    ['関越病院　新棟　竣工動画','2021/01/kanetu.jpg','QJr6q_UE9mY',['クライアント：関越病院','リリース：2019年8月','ディレクター：細井 刀志也 (株式会社アグイジェ)','映像・ドローン・編集：広瀬 欣也（株式会社ヒロセ・スタジオ)','音楽：細井 刀志也 (株式会社アグイジェ)']],
+    ['入間ハートセンター　竣工動画','2021/01/スクリーンショット-2021-01-02-13.40.17.jpg','lDyNvAGxhiM',['クライアント：株式会社タカヤマ','公開：2018年3月','映像・ドローン・編集：広瀬 欣也（株式会社ヒロセ・スタジオ)'],99],
+    ['所沢自動車学校2022年賀','2022/02/nenga.jpg','fNCGOE-SIEM',[]],
+    ['K-CARS in TOKOROZAWA','2021/05/KCARS.jpg','hpZoGejxwkU',[]],
+    ['クラシックカーフェスティバル','2021/01/スクリーンショット-2021-01-02-13.46.07.jpg','NbWzfowCI4M',['クライアント：㈱ところざわ自動車学校','公開：2015年4月','映像・ドローン・編集：広瀬 欣也（株式会社ヒロセ・スタジオ)']],
+    ['スズキ自販栃木 15秒 CM','2021/01/suzuki2.jpg','LrXltzwX8Kg',['クライアント：株式会社スズキ自販栃木','リリース：2020年8月','ディレクター：松山優太(株式会社エクセレントフラッシュ）','映像・ドローン・編集：広瀬 欣也（株式会社ヒロセ・スタジオ)','音楽：松山優太(株式会社エクセレントフラッシュ）']],
+    ['狭山茶テリーヌショコラ','2023/06/テリヌショコラ.jpg','s2SN_e5a-8M',['クライアント：株式会社エミール','公開：2022年12月','撮影・編集']]
+  ];
+  const playSvg='<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+  document.getElementById('movieGrid').innerHTML=MOVIES.map(([t,img,yt,cr,st])=>{
+    const client=(cr[0]||'').replace('クライアント：','');
+    const info=cr.length?'<ul class="ul">'+cr.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>':'';
+    return `<button class="card" data-group="movie" data-yt="${yt}"${st?` data-start="${st}"`:''}>
+      <div class="ph"><img src="${U+img}" alt="${esc(t)} サムネイル" loading="lazy" decoding="async">${playSvg}</div>
+      <div class="body"><span class="k">Movie</span><h4>${esc(t)}</h4><p>${esc(client||'映像制作')}</p></div>
+      <div class="detail" data-title="${esc(t)}" data-k="Movie">${info||'<p>株式会社ヒロセ・スタジオ制作の映像です。</p>'}</div></button>`;
+  }).join('');
+
+  // ---------- photo galleries ----------
+  const GOLF=['8650','8651','8669','8670','8686','8687','8751','8837','8838','8865','9004','9120','9229','9440','9545'].map(n=>'2025/03/IMGL'+n+'-scaled.jpg');
+  const GAL=['2021/03/DSC05689.jpg','2021/03/mein.jpg','2020/12/bill2.jpg','2021/03/tokyotawer-scaled.jpg','2020/12/bill.jpg','2020/12/aki.jpg','2020/12/C1.jpg','2020/12/danchis.jpg','2020/12/HANAs.jpg','2020/12/hikoki.jpg','2020/12/hikoki2.jpg','2020/12/kabana.jpg','2020/12/jurinn.jpg','2020/12/jukai3.jpg','2020/12/jukai2.jpg','2020/12/jet-scaled.jpg','2020/12/hutou.jpg','2020/12/kabe.jpg','2020/12/KIRI.jpg','2020/12/koi.jpg','2020/12/kouryou-scaled.jpg','2020/12/kukai.jpg','2020/12/kumo.jpg','2020/12/osaka.jpg','2020/12/odawara.jpg','2020/12/nakasu.jpg','2020/12/moss.jpg','2020/12/meijikinen-scaled.jpg','2020/12/mado.jpg','2020/12/kumo2.jpg','2020/12/osaka2.jpg','2020/12/paras.jpg','2020/12/red.jpg','2020/12/sagis.jpg','2020/12/sayama.jpg','2020/12/sensuikan.jpg','2020/12/shichigahama.jpg','2020/12/sky.jpg','2020/12/sora.jpg','2020/12/soras3.jpg','2020/12/sugi.jpg','2020/12/tamako.jpg','2020/12/tekkyou.jpg','2020/12/yakei.jpg','2020/12/yakei3.jpg','2020/12/tekkyou2.jpg','2020/12/tokyo2.jpg','2020/12/yakei2.jpg','2020/12/yasi.jpg','2020/12/yellow.jpg'];
+  const tiles=(arr,group,title,k,limit)=>arr.map((p,i)=>`<button class="card tile" data-group="${group}" data-fit${limit&&i>=limit?' hidden':''}><div class="ph"><img src="${U+p}" alt="${title} ${i+1}" loading="lazy" decoding="async"></div><div class="detail" data-title="${title}" data-k="${k}"></div></button>`).join('');
+  document.getElementById('golfGrid').innerHTML=tiles(GOLF,'golf','SPORTS (GOLF)','Photo');
+  const FIRST=15;
+  document.getElementById('galleryGrid').innerHTML=tiles(GAL,'gallery','GALLERY (private)','Photo',FIRST);
+  const moreBtn=document.getElementById('moreGallery');
+  moreBtn.textContent=`すべての写真を見る（${GAL.length}枚）`;
+  moreBtn.addEventListener('click',()=>{document.querySelectorAll('#galleryGrid [hidden]').forEach(el=>el.hidden=false);moreBtn.parentElement.remove()});
+
+  // ---------- images: retry once if the old server drops a request ----------
+  document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||i.dataset.retry)return;i.dataset.retry='1';setTimeout(()=>{i.src=i.src.split('?')[0]+'?r='+Date.now()},900+Math.random()*900)},true);
+
+  // ---------- header ----------
+  const root=document.documentElement, nav=document.getElementById('nav');
+  // content offset always equals the real header height (no double spacing, nothing hidden)
+  const setNav=()=>root.style.setProperty('--nav-h',nav.offsetHeight+'px');
+  setNav(); new ResizeObserver(setNav).observe(nav); addEventListener('orientationchange',setNav);
+
+  const menuBtn=document.getElementById('menuBtn'), drawer=document.getElementById('drawer');
+  const setDrawer=o=>{drawer.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o)};
+  menuBtn.addEventListener('click',()=>setDrawer(!drawer.classList.contains('open')));
+  drawer.addEventListener('click',e=>{if(e.target.closest('a'))setDrawer(false)});
+  document.addEventListener('click',e=>{if(drawer.classList.contains('open')&&!e.target.closest('#drawer,#menuBtn'))setDrawer(false)});
+
+  // ---------- hero video: cycle the three sequences ----------
+  const hv=document.getElementById('heroVideo'), hp=document.getElementById('heroPause');
+  const CLIPS=['2026/09/シーケンス-02_6.mp4','2026/09/シーケンス-02_9.mp4','2026/09/シーケンス-02_8.mp4'];
+  let clip=0;
+  hv.addEventListener('ended',()=>{clip=(clip+1)%CLIPS.length;hv.src=U+CLIPS[clip];hv.play().catch(()=>{})});
+  const pauseIco='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>', playIco='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  hp.addEventListener('click',()=>{if(hv.paused){hv.play();hp.innerHTML=pauseIco;hp.setAttribute('aria-label','動画を一時停止')}else{hv.pause();hp.innerHTML=playIco;hp.setAttribute('aria-label','動画を再生')}});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause();hp.innerHTML=playIco}
+
+  // ---------- scroll reveal ----------
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ---------- contact form (composes an e-mail; no server needed) ----------
+  const form=document.getElementById('contactForm');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=new FormData(form), need=['name','mail','msg'];
+    const miss=need.find(n=>!String(f.get(n)||'').trim());
+    if(miss){form.querySelector(`[name=${miss}]`).focus();document.getElementById('formNote').textContent='必須項目（ご担当者様・メールアドレス・ご相談内容）をご入力ください。';return}
+    const body=`お問い合わせ内容：${f.get('type')}\n会社・組織名：${f.get('org')||''}\nご担当者様：${f.get('name')}\nメールアドレス：${f.get('mail')}\nお電話番号：${f.get('tel')||''}\n\nご相談内容：\n${f.get('msg')}`;
+    location.href='mailto:pshirose75@gmail.com?subject='+encodeURIComponent('【HPお問い合わせ】'+f.get('type'))+'&body='+encodeURIComponent(body);
+  });
+
+  // ---------- card viewer ----------
+  const V=document.getElementById('viewer'), sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
+  const vMedia=document.getElementById('vMedia'), vKicker=document.getElementById('vKicker'), vTitle=document.getElementById('vTitle'), vBody=document.getElementById('vBody'), vBtns=document.getElementById('vBtns'), vCount=document.getElementById('vCount'), vDots=document.getElementById('vDots');
+  const prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const xSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  let list=[], idx=0, busy=false, lastFocus=null, savedY=0;
+
+  function fill(card){
+    const art=card.querySelector('.art'), img=card.querySelector('.ph img');
+    const isPhoto=card.hasAttribute('data-fit');
+    sheet.classList.toggle('photo',isPhoto);
+    root.style.setProperty('--half',isPhoto?'490px':'300px');
+    vMedia.innerHTML='';
+    if(card.dataset.yt){
+      const fr=document.createElement('div');fr.className='frame';
+      const i=document.createElement('img');i.src=img.src;i.alt=img.alt;i.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto';
+      const b=document.createElement('button');b.className='bigplay';b.setAttribute('aria-label','映像を再生');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+      b.addEventListener('click',ev=>{ev.stopPropagation();fr.innerHTML=`<iframe src="https://www.youtube.com/embed/${card.dataset.yt}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}${card.dataset.start?'&start='+card.dataset.start:''}" title="${esc(card.querySelector('h4').textContent)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>`});
+      fr.append(i,b); vMedia.appendChild(fr);
+    } else if(img){
+      const i=document.createElement('img');i.src=img.dataset.full||img.currentSrc||img.src;i.alt=img.alt;if(isPhoto)i.className='fit';vMedia.appendChild(i);
+    } else if(art){ vMedia.appendChild(art.cloneNode(true)) }
+    // the close button always sits on the top-right of this card's photo
+    const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','閉じる');x.innerHTML=xSvg;x.addEventListener('click',close);
+    vMedia.appendChild(x);
+    if(matchMedia('(max-width:760px)').matches){const g=document.createElement('span');g.className='grab';vMedia.appendChild(g)}
+    const d=card.querySelector('.detail');
+    vKicker.innerHTML=d.dataset.k||'';
+    vTitle.textContent=d.dataset.title||card.querySelector('h4')?.textContent||'';
+    vBody.innerHTML=d.innerHTML;
+    let b='';
+    if(card.dataset.link){
+      const ext=card.hasAttribute('data-ext');
+      b+=`<a class="btn btn-dark" href="${card.dataset.link}"${ext?' target="_blank" rel="noopener"':' data-close'}>${esc(card.dataset.linkLabel||'詳細を見る')} →</a>`;
+    }
+    if(card.dataset.yt) b+=`<a class="btn btn-ghost" href="https://www.youtube.com/watch?v=${card.dataset.yt}" target="_blank" rel="noopener">YouTubeで見る</a>`;
+    vBtns.innerHTML=b; vBtns.hidden=!b;
+    vBtns.querySelectorAll('[data-close]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const h=a.getAttribute('href');close(()=>{const t=document.querySelector(h);t&&t.scrollIntoView({behavior:reduce?'auto':'smooth'})})}));
+    vCount.textContent=(idx+1)+' / '+list.length;
+    vDots.innerHTML=list.length<=24?list.map((_,i)=>`<i class="${i===idx?'on':''}"></i>`).join(''):'';
+    prevB.disabled=idx===0; nextB.disabled=idx===list.length-1;
+    sheet.scrollTop=0;
+  }
+  function flipFrom(r){
+    const b=sheet.getBoundingClientRect();
+    return `translate(${r.left-b.left}px,${r.top-b.top}px) scale(${r.width/b.width},${r.height/b.height})`;
+  }
+  function open(card){
+    if(busy||V.classList.contains('on'))return;
+    const g=card.dataset.group;
+    list=[...document.querySelectorAll(`.card[data-group="${g}"]`)].filter(c=>!c.hidden);
+    idx=list.indexOf(card); lastFocus=document.activeElement; savedY=scrollY;
+    fill(card);
+    root.style.overflow='hidden';
+    V.classList.add('on'); V.setAttribute('aria-hidden','false');
+    requestAnimationFrame(()=>V.classList.add('shown'));
+    if(!reduce){
+      busy=true;
+      sheet.animate([{transform:flipFrom(card.getBoundingClientRect()),opacity:.6},{transform:'none',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>busy=false;
+    }
+    sheet.focus({preventScroll:true});
+  }
+  function close(after){
+    if(!V.classList.contains('on')||busy)return;
+    const target=list[idx]; V.classList.remove('shown');
+    const done=()=>{
+      V.classList.remove('on');V.setAttribute('aria-hidden','true');root.style.overflow='';sheet.style.transform='';vMedia.innerHTML='';busy=false;
+      if(typeof after==='function'){after();return}
+      // keep the reader exactly where they were
+      if(Math.abs(scrollY-savedY)>2) scrollTo({top:savedY,behavior:'instant'});
+      (target||lastFocus)?.focus?.({preventScroll:true});
+    };
+    if(reduce){done();return}
+    busy=true;
+    const r=target.getBoundingClientRect(), onScreen=r.bottom>0&&r.top<innerHeight;
+    const cur=getComputedStyle(sheet).transform;
+    sheet.animate([{transform:cur==='none'?'none':cur,opacity:1},{transform:onScreen&&typeof after!=='function'?flipFrom(r):'translateY(40px) scale(.94)',opacity:onScreen?.35:0}],{duration:360,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=function(){this.cancel();done()};
+  }
+  function go(d){
+    const n=idx+d; if(busy||n<0||n>=list.length){bounce(d);return}
+    busy=true;
+    const out=sheet.animate([{transform:sheet.style.transform||'none',opacity:1},{transform:`translateX(${-d*60}px)`,opacity:0}],{duration:160,easing:'ease-in',fill:'forwards'});
+    out.onfinish=()=>{
+      idx=n; fill(list[idx]); out.cancel(); sheet.style.transform='';
+      sheet.animate([{transform:`translateX(${d*60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:250,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>busy=false;
+    };
+  }
+  function bounce(d){if(busy)return;sheet.animate([{transform:'none'},{transform:`translateX(${-d*14}px)`},{transform:'none'}],{duration:260,easing:'ease-out'})}
+
+  document.addEventListener('click',e=>{
+    const c=e.target.closest('.card[data-group]');
+    if(!c||e.target.closest('a')||V.contains(c))return;
+    open(c);
+  });
+  document.querySelectorAll('.card[data-group][role=button]').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}}));
+  // outside click/tap closes
+  V.addEventListener('click',e=>{if(!e.target.isConnected)return;if(!e.target.closest('.sheet,.arrow'))close()});
+  prevB.addEventListener('click',()=>go(-1)); nextB.addEventListener('click',()=>go(1));
+  document.addEventListener('keydown',e=>{
+    if(!V.classList.contains('on'))return;
+    if(e.key==='Escape')close(); else if(e.key==='ArrowLeft')go(-1); else if(e.key==='ArrowRight')go(1);
+    else if(e.key==='Tab'){const f=[...V.querySelectorAll('button:not([disabled]),a[href],iframe')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  });
+  // header links close the viewer first, then go
+  nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&V.classList.contains('on')){e.preventDefault();close(()=>document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:reduce?'auto':'smooth'}))}});
+
+  // touch: horizontal swipe = next/prev card; downward swipe (only when the card's text is scrolled to the top) = close.
+  let sx=0,sy=0,axis=null,dx=0,dy=0,startTop=0,t0=0;
+  sheet.addEventListener('touchstart',e=>{if(busy||e.touches.length>1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;axis=null;dx=dy=0;startTop=sheet.scrollTop;t0=Date.now()},{passive:true});
+  sheet.addEventListener('touchmove',e=>{
+    if(busy||e.touches.length>1)return;const t=e.touches[0];dx=t.clientX-sx;dy=t.clientY-sy;
+    if(!axis){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+      if(Math.abs(dx)>Math.abs(dy)*1.2)axis='x';
+      else if(dy>0&&startTop<=0&&sheet.scrollTop<=0)axis='y';
+      else axis='scroll';}
+    if(axis==='x'){e.preventDefault();const edge=(idx===0&&dx>0)||(idx===list.length-1&&dx<0);sheet.style.transform=`translateX(${edge?dx*.25:dx}px) rotate(${dx*.01}deg)`}
+    else if(axis==='y'){e.preventDefault();const y=Math.max(0,dy);sheet.style.transform=`translateY(${y}px) scale(${1-Math.min(y,400)/2400})`;scrim.style.opacity=String(1-Math.min(y,400)/600)}
+  },{passive:false});
+  sheet.addEventListener('touchend',()=>{
+    const fast=Date.now()-t0<250;
+    if(axis==='x'){
+      const d=dx<0?1:-1,n=idx+d;
+      if((Math.abs(dx)>70||(fast&&Math.abs(dx)>30))&&n>=0&&n<list.length){
+        busy=true;const w=sheet.offsetWidth;
+        sheet.animate([{transform:sheet.style.transform},{transform:`translateX(${-d*w}px)`,opacity:.3}],{duration:200,easing:'ease-in',fill:'forwards'}).onfinish=function(){
+          idx=n;fill(list[idx]);this.cancel();sheet.style.transform='';
+          sheet.animate([{transform:`translateX(${d*w*.6}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>busy=false;
+        };
+      } else springBack();
+    } else if(axis==='y'){
+      scrim.style.opacity='';
+      if(dy>110||(fast&&dy>40))close(); else springBack();
+    }
+    axis=null;
+  });
+  function springBack(){const from=sheet.style.transform;sheet.style.transform='';if(from)sheet.animate([{transform:from},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}
+})();
+</script>
