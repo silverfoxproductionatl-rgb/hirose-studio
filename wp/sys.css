@@ -197,3 +197,4 @@ a.hs-card{text-decoration:none;color:inherit}
 .hs-cta-band .hs-cd{color:rgba(245,245,247,.75);font-size:14.5px;margin-bottom:18px}
 .hs-cta-band .hs-cta{justify-content:center}
 .hs-nav ul a.cur::after{transform:scaleX(1)}
+.e-con.hs-grid{grid-template-rows:none!important;grid-auto-rows:auto!important;--e-con-grid-template-rows:none}
