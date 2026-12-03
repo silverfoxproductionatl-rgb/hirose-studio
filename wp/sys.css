@@ -252,3 +252,10 @@ a.hs-card{text-decoration:none;color:inherit}
 .hs-nav .cta{min-height:36px;padding:0 10px;font-size:12px;letter-spacing:.02em}
 }
 @media (max-width:350px){.hs-nav .wm span{display:none}}
+/* phone: no live blur behind the fixed header (it makes scrolling stutter) */
+@media (max-width:767px){
+.hs-nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(251,250,246,.98)}
+.hs-drawer{backdrop-filter:none;-webkit-backdrop-filter:none}
+.hs-viewer .scrim{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.6)}
+.hs-x{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
