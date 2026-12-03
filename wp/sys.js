@@ -92,6 +92,10 @@
     document.querySelectorAll('.hs-photos.hs-rotator').forEach(function(w){var gal=w.querySelector('.gallery');if(gal)rotator(gal,[].slice.call(gal.querySelectorAll('.gallery-item')),matchMedia('(max-width:767px)').matches?6:5)});
   }
 
+
+  // pause the hero video while it is off screen
+  (function(){var hv=document.querySelector('.hs-hero video');if(!hv||!('IntersectionObserver' in window))return;new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();p&&p.catch&&p.catch(function(){})}else hv.pause()}).observe(document.querySelector('.hs-hero'));})();
+
   // viewer markup
   var V=document.createElement('div'); V.className='hs-viewer'; V.setAttribute('aria-hidden','true');
   V.innerHTML='<div class="scrim"></div><button class="hs-arrow prev" aria-label="前のカード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><article class="hs-sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="media"></div><div class="content"><span class="vk"></span><h3></h3><div class="vb"></div><div class="count"><span class="vc"></span><span class="dots"></span></div></div></article><button class="hs-arrow next" aria-label="次のカード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>';

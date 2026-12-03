@@ -73,9 +73,10 @@ var DIRS={left:{ax:'y',f:'rotateY(90deg)',e:-90,s:1},right:{ax:'y',f:'rotateY(-9
 function depth(d){return st.offsetWidth/2}
 function rot(d,a){return 'translateZ('+(-depth(d))+'px) rotateY('+a+'deg)'}
 var near=false,small=matchMedia('(max-width:600px)').matches;
-function loadFace(i){var f=faces[(i+n)%n];if(!f||!near)return;[].forEach.call(f.querySelectorAll('iframe[data-src]'),function(x){if(x.getAttribute('src'))return;if(small&&x.closest('.wd-view'))return;x.setAttribute('src',x.dataset.src)});fit();if(window.__hsAsSetup)window.__hsAsSetup()}
-function loadNear(){loadFace(cur);loadFace(cur+1);loadFace(cur-1)}
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting&&!near){near=true;loadNear()}},{rootMargin:'400px 0px'}).observe(sec)}else{near=true}
+function loadFace(i){var f=faces[(i+n)%n];if(!f||!near)return;[].forEach.call(f.querySelectorAll('iframe[data-src]'),function(x){var cs=x.getAttribute('src');if(cs&&cs!=='about:blank')return;if(small&&x.closest('.wd-view'))return;x.setAttribute('src',x.dataset.src)});fit();if(window.__hsAsSetup)window.__hsAsSetup()}
+function unload(x){var cs=x.getAttribute('src');if(cs&&cs!=='about:blank')x.setAttribute('src','about:blank')}
+function loadNear(){loadFace(cur);if(small){faces.forEach(function(f,i){if(i!==cur&&!(busy&&i===nx))[].forEach.call(f.querySelectorAll('iframe[data-src]'),unload)})}else{loadFace(cur+1);loadFace(cur-1)}}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on){near=true;loadNear()}else if(small&&near){near=false;[].forEach.call(sec.querySelectorAll('iframe[data-src]'),unload)}},{rootMargin:small?'150px 0px':'400px 0px'}).observe(sec)}else{near=true}
 function show(){loadNear();faces.forEach(function(f,i){f.classList.toggle('on',i==cur)});caps.forEach(function(f,i){f.classList.toggle('on',i==cur)});if(cnt)cnt.textContent=(cur+1)+' / '+n;setTimeout(fit,30)}
 function prep(dir){D=DIRS[dir];nx=(cur+D.s+n)%n;loadFace(nx);var z=depth(D);cube.style.transition='none';cube.style.transform=rot(D,0);faces[cur].style.transform='translateZ('+z+'px)';faces[nx].style.transform=D.f+' translateZ('+z+'px)';faces[nx].classList.add('on');busy=true;fit()}
 function reset(){cube.style.transition='none';cube.style.transform='';faces.forEach(function(f){f.style.transform=''});show();busy=false;D=null}
@@ -116,7 +117,7 @@ if(!framed&&!document.body.classList.contains('elementor-editor-active')){window
  // anaccelle: flip through its pages; the phone shows a different page than the monitor
  var am=sec.querySelector('.wd-view iframe[data-src*="anaccelle.com"]'),ap=sec.querySelector('.wd-pview iframe[data-src*="anaccelle.com"]');if(small)am=null;
  function anaSync(){if(!am||!ap||!ap.getAttribute('src'))return;var i=AP.indexOf(am.getAttribute('src'));if(i<0)i=0;var t=AP[(i+2)%AP.length];if(ap.getAttribute('src')!==t)ap.setAttribute('src',t)}
- setInterval(function(){if(!am)return;var on=am.closest('.wd-face').classList.contains('on');var now=Date.now();if(on){if(!aT)aT=now;if(am.getAttribute('src')&&!hover&&!busy&&!down&&now-aT>5500&&ai<AP.length-1){ai++;aT=now;lastA=now;am.setAttribute('src',AP[ai]);anaSync()}}else if(ai){ai=0;aT=0;if(am.getAttribute('src'))am.setAttribute('src',AP[0]);anaSync()}else aT=0},500);
+ setInterval(function(){if(!am)return;var on=am.closest('.wd-face').classList.contains('on');var now=Date.now();if(on){if(!aT)aT=now;if(am.getAttribute('src')&&am.getAttribute('src')!=='about:blank'&&!hover&&!busy&&!down&&now-aT>5500&&ai<AP.length-1){ai++;aT=now;lastA=now;am.setAttribute('src',AP[ai]);anaSync()}}else if(ai){ai=0;aT=0;if(am.getAttribute('src'))am.setAttribute('src',AP[0]);anaSync()}else aT=0},500);
  // scroll a site back to its top when its face comes round again
  function top0(f){if(!f)return;var A=f.__as;if(A){A.y=0;A.ry=0;A.dir=1;A.pause=3500;A.sync=0}post(f,{sfx:'to',y:0})}
  var was=faces.map(function(f){return f.classList.contains('on')});new MutationObserver(function(){faces.forEach(function(f,i){var on=f.classList.contains('on');if(on&&!was[i]){[].forEach.call(f.querySelectorAll('iframe'),function(x){var u=x.getAttribute('src')||'';if(/silverfoxpro\.com\/\?sfxintro/.test(u)){x.setAttribute('src','https://silverfoxpro.com/?sfxintro&r='+Date.now());return}if(!/anaccelle|satomi/.test(u))top0(x)})}was[i]=on})}).observe(cube,{subtree:true,attributes:true,attributeFilter:['class']});
