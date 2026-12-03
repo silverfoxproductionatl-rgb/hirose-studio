@@ -11,12 +11,12 @@
 .hs-webs .wd-bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 16px;background:#2a2a2c}
 .hs-webs .wd-bar i{width:11px;height:11px;border-radius:50%;background:#48484a;display:block}
 .hs-webs .wd-url{flex:1;text-align:center;font-size:12px;color:#a1a1a6;letter-spacing:.02em}
-.hs-webs .wd-view{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#000;cursor:grab}
+.hs-webs .wd-view{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#000;cursor:pointer}
 .hs-webs .wd-phone{position:relative;width:300px;height:620px;border-radius:46px;background:#000;padding:12px;box-shadow:inset 0 0 0 2px #3a3a3c}
 .hs-webs .wd-notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#000;z-index:3}
 .hs-webs .wd-pview{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;cursor:grab}
 .hs-webs .wd-view iframe,.hs-webs .wd-pview iframe{position:absolute;left:0;top:0;border:0;pointer-events:none;transform-origin:0 0;max-width:none}
-.hs-webs .wd-shield{position:absolute;inset:0;z-index:5}
+.hs-webs .wd-shield{position:absolute;inset:0;z-index:5;cursor:pointer}
 .hs-webs .wd-tface{text-align:center;padding:40px;color:#f5f5f7;background:radial-gradient(120% 90% at 50% 0%,#2a2a2e 0%,#141416 60%)}
 .hs-webs .wd-tface>div{width:100%;min-width:0}
 .hs-webs .wd-tface h3{font-family:var(--mincho,serif);font-size:clamp(30px,4.6vw,60px);line-height:1.2;font-weight:700;letter-spacing:.02em;margin:14px 0;color:#f5f5f7}
@@ -55,7 +55,7 @@
 <button class="wd-arr l" type="button" data-dir="right" aria-label="前へ">‹</button><button class="wd-arr r" type="button" data-dir="left" aria-label="次へ">›</button>
 </div>
 <div class="wd-cube-cap">@@CAPS@@<div class="wd-ccap"><span><strong>あなたのサイト</strong>写真・映像込みのウェブサイト制作<span class="wd-cr">デザイン・制作：Silver Fox Production ATL, Inc.</span></span><a href="#contact">お問い合わせ ›</a></div><div class="wd-ccap"><span><strong>Web Design</strong>スワイプ・矢印で制作例をご覧いただけます</span><a href="#contact">お問い合わせ ›</a></div><span class="wd-count"></span></div>
-<span class="wd-hint">スワイプ・ドラッグ・矢印でキューブが回転します。画面の中の実際のサイトが自動でスクロールします。</span>
+<span class="wd-hint">スワイプ・ドラッグ・矢印でキューブが回転します。画面をタップするとそのサイトが開きます。</span>
 <p class="wd-credit">Website design by <a href="https://silverfoxpro.com/" target="_blank" rel="noopener">Silver Fox Production ATL, Inc.</a></p>
 </section>
 <script>
@@ -85,14 +85,15 @@ function back(){anim(0,function(){reset()})}
 function go(dir){if(busy)return;prep(dir);setTimeout(finish,34)}
 sec.querySelectorAll('.wd-arr').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.dir)})});
 var sx=0,sy=0,down=false,ang=0;
-st.addEventListener('pointerdown',function(e){if(busy)return;if(e.target.closest('a,button'))return;down=true;D=null;sx=e.clientX;sy=e.clientY;ang=0});
-st.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!D){var ax=Math.abs(dx),ay=Math.abs(dy);if(8>Math.max(ax,ay))return;if(ay>ax){down=false;return}prep(dx>0?'right':'left');st.classList.add('drag');try{st.setPointerCapture(e.pointerId)}catch(_){}}
+var dragged=false;st.addEventListener('pointerdown',function(e){dragged=false;if(busy)return;if(e.target.closest('a,button'))return;down=true;D=null;sx=e.clientX;sy=e.clientY;ang=0});
+st.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!D){var ax=Math.abs(dx),ay=Math.abs(dy);if(8>Math.max(ax,ay))return;if(ay>ax){down=false;return}dragged=true;prep(dx>0?'right':'left');st.classList.add('drag');try{st.setPointerCapture(e.pointerId)}catch(_){}}
 ang=dx/st.offsetWidth*110;if(D.e>0){ang=Math.max(0,Math.min(90,ang))}else{ang=Math.min(0,Math.max(-90,ang))}cube.style.transform=rot(D,ang)});
 function up(){if(!down)return;down=false;st.classList.remove('drag');if(!D)return;if(Math.abs(ang)>20){finish()}else{back()}}
 st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);window.addEventListener('pointerup',function(e){if(down&&!st.contains(e.target))up()});
 st.addEventListener('mouseenter',function(){hover=true});st.addEventListener('mouseleave',function(){hover=false});
 document.addEventListener('keydown',function(e){if(document.querySelector('.hs-viewer.on'))return;if(!hover&&document.activeElement!==st)return;var m={ArrowLeft:'right',ArrowRight:'left'}[e.key];if(!m)return;e.preventDefault();go(m)});
 st.addEventListener('dragstart',function(e){e.preventDefault()});
+st.addEventListener('click',function(e){var v=e.target.closest('.wd-view,.wd-pview');if(!v||dragged||busy)return;var a=caps[cur]&&caps[cur].querySelector('a[href^="http"]');if(a)window.open(a.href,'_blank','noopener')});
 var wx=0,wl=0,wt=null;
 st.addEventListener('wheel',function(e){var ax=Math.abs(e.deltaX),ay=Math.abs(e.deltaY);if(ay>=ax)return;e.preventDefault();if(busy||Date.now()-wl<900){wx=0;return}wx+=e.deltaX;clearTimeout(wt);wt=setTimeout(function(){wx=0},200);if(Math.abs(wx)>40){var d=wx>0?'left':'right';wx=0;wl=Date.now();tch();go(d)}},{passive:false});
 var touched=false,vis=false,la=0,lastA=Date.now();
