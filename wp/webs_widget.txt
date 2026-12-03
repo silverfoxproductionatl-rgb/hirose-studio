@@ -1,0 +1,101 @@
+<style>
+.hs-webs{background:#000;padding:0 24px 56px;margin-top:4px;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif}
+.hs-webs .wd-cube-wrap{position:relative;max-width:1180px;margin:0 auto;padding:30px 34px}
+.hs-webs .wd-stage{position:relative;height:660px;perspective:2600px;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+.hs-webs .wd-stage.drag{cursor:grabbing}
+.hs-webs .wd-cube{position:absolute;inset:0;transform-style:preserve-3d}
+.hs-webs .wd-face{position:absolute;inset:0;visibility:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#141416;border:1px solid #2c2c2e;border-radius:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hs-webs .wd-face.on{visibility:visible}
+.hs-webs .wd-pair{width:100%;max-width:none;margin:0 auto;padding:0 26px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center}
+.hs-webs .wd-frame{margin:0;border-radius:18px;overflow:hidden;background:#1d1d1f}
+.hs-webs .wd-bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 16px;background:#2a2a2c}
+.hs-webs .wd-bar i{width:11px;height:11px;border-radius:50%;background:#48484a;display:block}
+.hs-webs .wd-url{flex:1;text-align:center;font-size:12px;color:#a1a1a6;letter-spacing:.02em}
+.hs-webs .wd-view{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#000;cursor:grab}
+.hs-webs .wd-phone{position:relative;width:300px;height:620px;border-radius:46px;background:#000;padding:12px;box-shadow:inset 0 0 0 2px #3a3a3c}
+.hs-webs .wd-notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#000;z-index:3}
+.hs-webs .wd-pview{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;cursor:grab}
+.hs-webs .wd-view iframe,.hs-webs .wd-pview iframe{position:absolute;left:0;top:0;border:0;pointer-events:none;transform-origin:0 0;max-width:none}
+.hs-webs .wd-shield{position:absolute;inset:0;z-index:5}
+.hs-webs .wd-tface{text-align:center;padding:40px;color:#f5f5f7;background:radial-gradient(120% 90% at 50% 0%,#2a2a2e 0%,#141416 60%)}
+.hs-webs .wd-tface>div{width:100%;min-width:0}
+.hs-webs .wd-tface h3{font-family:var(--mincho,serif);font-size:clamp(30px,4.6vw,60px);line-height:1.2;font-weight:700;letter-spacing:.02em;margin:14px 0;color:#f5f5f7}
+.hs-webs .wd-tface p{font-size:clamp(16px,1.8vw,21px);color:#a1a1a6;margin:0 0 26px}
+.hs-webs .wd-eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a1a1a6;margin-bottom:14px}
+.hs-webs .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;background:var(--gold,#a3953a);color:#fff!important;text-decoration:none;letter-spacing:.08em;font-size:14px}
+.hs-webs .wd-arr{position:absolute;z-index:6;width:44px;height:44px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.12);color:#f5f5f7;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);transition:background .2s}
+.hs-webs .wd-arr:hover{background:rgba(255,255,255,.25)}
+.hs-webs .wd-arr.l{left:-6px;top:50%;margin-top:-22px}.hs-webs .wd-arr.r{right:-6px;top:50%;margin-top:-22px}
+.hs-webs .wd-cube-cap{max-width:1112px;margin:20px auto 0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:#a1a1a6;font-size:15px}
+.hs-webs .wd-ccap{display:none}
+.hs-webs .wd-ccap.on{display:flex;flex:1;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.hs-webs .wd-ccap strong{color:#f5f5f7;font-weight:600;font-size:17px;margin-right:8px}
+.hs-webs .wd-ccap a{white-space:nowrap;color:#d9cf86!important;text-decoration:none}
+.hs-webs .wd-count{color:#6e6e73;font-size:13px;letter-spacing:.1em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hs-webs .wd-hint{display:block;text-align:center;font-size:12px;color:#86868b;margin-top:12px}
+.hs-webs .wd-roll{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 16px;font-size:12px;letter-spacing:.12em;color:#cfcfcf;transition:opacity .8s}
+.hs-webs .wd-roll.hide{opacity:0}
+.hs-webs .wd-roll .dice{position:relative;width:16px;height:16px;transform-style:preserve-3d;animation:hswdroll 3.2s cubic-bezier(.6,.05,.3,1) infinite}
+.hs-webs .wd-roll .dice i{position:absolute;inset:0;border:1px solid #ececec;background:rgba(255,255,255,.06)}
+.hs-webs .wd-roll .dice i:nth-child(1){transform:translateZ(8px)}.hs-webs .wd-roll .dice i:nth-child(2){transform:rotateY(180deg) translateZ(8px)}.hs-webs .wd-roll .dice i:nth-child(3){transform:rotateY(90deg) translateZ(8px)}.hs-webs .wd-roll .dice i:nth-child(4){transform:rotateY(-90deg) translateZ(8px)}.hs-webs .wd-roll .dice i:nth-child(5){transform:rotateX(90deg) translateZ(8px)}.hs-webs .wd-roll .dice i:nth-child(6){transform:rotateX(-90deg) translateZ(8px)}
+@keyframes hswdroll{0%{transform:rotateX(-25deg) rotateY(35deg)}35%,50%{transform:rotateX(-25deg) rotateY(125deg)}85%,100%{transform:rotateX(-25deg) rotateY(215deg)}}
+@media (max-width:1000px){.hs-webs .wd-pair{grid-template-columns:1fr;justify-items:center}.hs-webs .wd-pair .wd-frame{width:100%}}
+@media (max-width:900px){.hs-webs{padding:0 12px 44px}.hs-webs .wd-cube-wrap{padding:30px 0}.hs-webs .wd-stage{height:calc(28px + min(620px,178vw))}.hs-webs .wd-pair{padding:0}.hs-webs .wd-arr{width:36px;height:36px;font-size:20px}.hs-webs .wd-arr.l{left:2px;margin-top:-18px}.hs-webs .wd-arr.r{right:2px;margin-top:-18px}.hs-webs .wd-cube-cap{padding:0 4px;flex-direction:column;gap:8px}}
+@media (max-width:600px){.hs-webs .wd-pair .wd-frame{display:none}.hs-webs .wd-phone{width:min(300px,86vw);height:min(620px,178vw)}}
+@media (max-width:700px){.hs-webs .wd-roll{font-size:10.5px;gap:9px;margin-bottom:12px}}
+</style>
+<section class="hs-webs wd-cube-sec">
+<div class="wd-cube-wrap">
+<div class="wd-roll" aria-hidden="true"><span class="dice"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>スワイプで他のサイトへ</span></div>
+<div class="wd-stage" tabindex="0" aria-label="ウェブサイト制作サンプル"><div class="wd-cube">
+<div class="wd-face"><div class="wd-pair"><div class="wd-frame"><div class="wd-bar"><i></i><i></i><i></i><span class="wd-url">hirosatophotography.com</span></div><div class="wd-view"><iframe loading="lazy" title="hirosatophotography.com" src="https://hirosatophotography.com/?v=3"></iframe><div class="wd-shield"></div></div></div><div class="wd-phone"><span class="wd-notch"></span><div class="wd-pview" style="background:#000"><iframe loading="lazy" title="hirosatophotography.com（スマホ）" src="https://hirosatophotography.com/portrait-photography/?v=3"></iframe><div class="wd-shield"></div></div></div></div></div><div class="wd-face"><div class="wd-pair"><div class="wd-frame"><div class="wd-bar"><i></i><i></i><i></i><span class="wd-url">satomi-iida.com</span></div><div class="wd-view"><iframe loading="lazy" title="satomi-iida.com" src="https://satomi-iida.com/?v=3"></iframe><div class="wd-shield"></div></div></div><div class="wd-phone"><span class="wd-notch"></span><div class="wd-pview" style="background:#fff"><iframe loading="lazy" title="satomi-iida.com（スマホ）" src="https://satomi-iida.com/?v=3"></iframe><div class="wd-shield"></div></div></div></div></div><div class="wd-face"><div class="wd-pair"><div class="wd-frame"><div class="wd-bar"><i></i><i></i><i></i><span class="wd-url">anaccelle.com</span></div><div class="wd-view"><iframe loading="lazy" title="anaccelle.com" src="https://anaccelle.com/#music"></iframe><div class="wd-shield"></div></div></div><div class="wd-phone"><span class="wd-notch"></span><div class="wd-pview" style="background:#000"><iframe loading="lazy" title="anaccelle.com（スマホ）" src="https://anaccelle.com/?p=3#about"></iframe><div class="wd-shield"></div></div></div></div></div><div class="wd-face"><div class="wd-pair"><div class="wd-frame"><div class="wd-bar"><i></i><i></i><i></i><span class="wd-url">salonlihga.com</span></div><div class="wd-view"><iframe loading="lazy" title="salonlihga.com" src="https://salonlihga.com/"></iframe><div class="wd-shield"></div></div></div><div class="wd-phone"><span class="wd-notch"></span><div class="wd-pview" style="background:#000"><iframe loading="lazy" title="salonlihga.com（スマホ）" src="https://salonlihga.com/"></iframe><div class="wd-shield"></div></div></div></div></div>
+<div class="wd-face wd-tface"><div><span class="wd-eyebrow">Web Design</span><h3>次は、あなたのサイトを。</h3><p>ご相談・お見積もりはお気軽に。</p><a class="pill" href="#contact">お問い合わせ</a></div></div>
+<div class="wd-face wd-tface"><div><span class="wd-eyebrow">Web Design</span><h3>ウェブサイト制作</h3><p>映像・写真・ウェブサイトをまとめてお任せください。</p></div></div>
+</div></div>
+<button class="wd-arr l" type="button" data-dir="right" aria-label="前へ">‹</button><button class="wd-arr r" type="button" data-dir="left" aria-label="次へ">›</button>
+</div>
+<div class="wd-cube-cap"><div class="wd-ccap"><span><strong>hirosatophotography</strong>ポートフォリオサイト（英語・日本語）</span><a href="https://hirosatophotography.com/" target="_blank" rel="noopener">サイトを見る ›</a></div><div class="wd-ccap"><span><strong>Satomi Iida</strong>ヘアメイクアーティストのポートフォリオサイト</span><a href="https://satomi-iida.com/" target="_blank" rel="noopener">サイトを見る ›</a></div><div class="wd-ccap"><span><strong>anaccelle</strong>シンガーソングライターの公式サイト</span><a href="https://anaccelle.com/" target="_blank" rel="noopener">サイトを見る ›</a></div><div class="wd-ccap"><span><strong>LIHGA</strong>アトランタの日本人ヘアサロンのサイト</span><a href="https://salonlihga.com/" target="_blank" rel="noopener">サイトを見る ›</a></div><div class="wd-ccap"><span><strong>あなたのサイト</strong>写真・映像込みのウェブサイト制作</span><a href="#contact">お問い合わせ ›</a></div><div class="wd-ccap"><span><strong>Web Design</strong>スワイプ・矢印で制作例をご覧いただけます</span><a href="#contact">お問い合わせ ›</a></div><span class="wd-count"></span></div>
+<span class="wd-hint">スワイプ・ドラッグ・矢印でキューブが回転します。</span>
+</section>
+<script>
+(function(){
+var sec=document.querySelector('.hs-webs');if(!sec||sec.dataset.init)return;sec.dataset.init='1';
+function fit(){
+ [].forEach.call(sec.querySelectorAll('.wd-view'),function(v){var f=v.querySelector('iframe');if(!f)return;var W=1680,s=v.clientWidth/W;if(!s)return;f.style.setProperty('width',W+'px','important');f.style.setProperty('height',(v.clientHeight/s)+'px','important');f.style.setProperty('transform','scale('+s+')','important')});
+ [].forEach.call(sec.querySelectorAll('.wd-pview'),function(v){var f=v.querySelector('iframe');if(!f)return;var W=375,s=v.clientWidth/W,t=34;if(!s)return;f.style.setProperty('top',t+'px','important');f.style.setProperty('width',W+'px','important');f.style.setProperty('height',((v.clientHeight-t)/s)+'px','important');f.style.setProperty('transform','scale('+s+')','important')});
+}
+fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(sec);
+var st=sec.querySelector('.wd-stage'),cube=sec.querySelector('.wd-cube');
+var faces=[].slice.call(cube.querySelectorAll('.wd-face')),caps=[].slice.call(sec.querySelectorAll('.wd-ccap')),cnt=sec.querySelector('.wd-count');
+var n=faces.length,cur=0,nx=-1,busy=false,D=null,hover=false;
+var DIRS={left:{ax:'y',f:'rotateY(90deg)',e:-90,s:1},right:{ax:'y',f:'rotateY(-90deg)',e:90,s:-1}};
+function depth(d){return st.offsetWidth/2}
+function rot(d,a){return 'translateZ('+(-depth(d))+'px) rotateY('+a+'deg)'}
+function show(){faces.forEach(function(f,i){f.classList.toggle('on',i==cur)});caps.forEach(function(f,i){f.classList.toggle('on',i==cur)});if(cnt)cnt.textContent=(cur+1)+' / '+n;setTimeout(fit,30)}
+function prep(dir){D=DIRS[dir];nx=(cur+D.s+n)%n;var z=depth(D);cube.style.transition='none';cube.style.transform=rot(D,0);faces[cur].style.transform='translateZ('+z+'px)';faces[nx].style.transform=D.f+' translateZ('+z+'px)';faces[nx].classList.add('on');busy=true;fit()}
+function reset(){cube.style.transition='none';cube.style.transform='';faces.forEach(function(f){f.style.transform=''});show();busy=false;D=null}
+function anim(a,done){cube.offsetWidth;cube.style.transition='transform .75s cubic-bezier(.22,.72,.2,1)';cube.style.transform=rot(D,a);var fin=false;function end(){if(fin)return;fin=true;cube.removeEventListener('transitionend',end);done()}cube.addEventListener('transitionend',end);setTimeout(end,900)}
+function finish(){anim(D.e,function(){cur=nx;reset()})}
+function back(){anim(0,function(){reset()})}
+function go(dir){if(busy)return;prep(dir);setTimeout(finish,34)}
+sec.querySelectorAll('.wd-arr').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.dir)})});
+var sx=0,sy=0,down=false,ang=0;
+st.addEventListener('pointerdown',function(e){if(busy)return;if(e.target.closest('a,button'))return;down=true;D=null;sx=e.clientX;sy=e.clientY;ang=0});
+st.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!D){var ax=Math.abs(dx),ay=Math.abs(dy);if(8>Math.max(ax,ay))return;if(ay>ax){down=false;return}prep(dx>0?'right':'left');st.classList.add('drag');try{st.setPointerCapture(e.pointerId)}catch(_){}}
+ang=dx/st.offsetWidth*110;if(D.e>0){ang=Math.max(0,Math.min(90,ang))}else{ang=Math.min(0,Math.max(-90,ang))}cube.style.transform=rot(D,ang)});
+function up(){if(!down)return;down=false;st.classList.remove('drag');if(!D)return;if(Math.abs(ang)>20){finish()}else{back()}}
+st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);window.addEventListener('pointerup',function(e){if(down&&!st.contains(e.target))up()});
+st.addEventListener('mouseenter',function(){hover=true});st.addEventListener('mouseleave',function(){hover=false});
+document.addEventListener('keydown',function(e){if(document.querySelector('.hs-viewer.on'))return;if(!hover&&document.activeElement!==st)return;var m={ArrowLeft:'right',ArrowRight:'left'}[e.key];if(!m)return;e.preventDefault();go(m)});
+st.addEventListener('dragstart',function(e){e.preventDefault()});
+var wx=0,wl=0,wt=null;
+st.addEventListener('wheel',function(e){var ax=Math.abs(e.deltaX),ay=Math.abs(e.deltaY);if(ay>=ax)return;e.preventDefault();if(busy||Date.now()-wl<900){wx=0;return}wx+=e.deltaX;clearTimeout(wt);wt=setTimeout(function(){wx=0},200);if(Math.abs(wx)>40){var d=wx>0?'left':'right';wx=0;wl=Date.now();tch();go(d)}},{passive:false});
+var touched=false,vis=false,la=0,lastA=Date.now();
+function tch(){if(touched)return;touched=true;var h=sec.querySelector('.wd-roll');if(h)h.classList.add('hide')}
+function mark(){la=Date.now()}
+st.addEventListener('pointerdown',function(){tch();mark()},true);sec.querySelectorAll('.wd-arr').forEach(function(b){b.addEventListener('click',function(){tch();mark()},true)});document.addEventListener('keydown',mark);
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.5}).observe(st)}else{vis=true}
+if(!document.body.classList.contains('elementor-editor-active'))setInterval(function(){var now=Date.now();if(!vis||hover||busy||down)return;if(now-la<12000)return;if(now-lastA<8000)return;lastA=now;go('left')},500);
+show();
+})();
+</script>
