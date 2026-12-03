@@ -279,12 +279,12 @@ def svc(k, img, en, jp, art_=None):
 services = section('works', head('Works', 'ポテンシャルを120％伝える') + [grid('', 4, 4, 3, [
     svc('drone', '2021/01/o1.jpg', 'Drone', 'ドローン撮影'),
     svc('movie', '2021/01/MUSE.jpg', 'Movies', '映像制作'),
-    svc('web', None, 'Web design', 'ウェブ制作', art('WEB', '', 't-ink')),
+    svc('web', '2026/12/web-mockup.jpg', 'Web design', 'ウェブ制作'),
     svc('photo', '2025/03/IMGL8686-scaled.jpg', 'Photo', '写真撮影'),
     svc('graphic', '2024/06/honda1-724x1024.jpg', 'Graphic', 'グラフィック'),
     svc('ebook', '2026/06/20266月メニューめくる-1-215x300.jpg', 'Digital books', '電子ブック'),
     svc('company', 'elementor/thumbs/HIROSE-scaled-p0rcchekoa2fyqwzkgcuiqh4dklla006wqqe0turn4.jpg', 'Company', '会社概要'),
-    svc('contact', None, 'Contact', 'お問い合わせ', art('✉', '', 't-gold')),
+    svc('contact', None, 'Contact', 'お問い合わせ', con('hs-art hs-logo-art', [w('html', 'hs-logo-w', html='<div class="hs-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 6.2v27.6M26.5 6.2v27.6M13.5 20h13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><b>HIROSE</b> STUDIO</span></div>')])),
 ])], tight=True)
 
 def more(text, k): return BTN(text, '#' + k, 'hs-more')
