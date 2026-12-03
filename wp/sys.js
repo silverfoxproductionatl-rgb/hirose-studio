@@ -39,6 +39,59 @@
     else w.classList.remove('hs-collapsed');
   });
 
+
+  // ---- Works: cards spin in and land in place ----
+  (function(){
+    var wg=document.querySelector('#works .hs-grid'); if(!wg||reduce||!wg.animate) return;
+    var cs=[].slice.call(wg.children).filter(function(c){return c.classList.contains('hs-card')});
+    wg.classList.add('hs-pre');
+    function play(){
+      wg.classList.remove('hs-pre');
+      var gb=wg.getBoundingClientRect(), cx=gb.left+gb.width/2, cy=gb.top+gb.height/2;
+      cs.forEach(function(c,i){
+        var r=c.getBoundingClientRect(), dx=cx-(r.left+r.width/2), dy=cy-(r.top+r.height/2)+80;
+        var rz=(i%2?1:-1)*(360+Math.round(Math.random()*180)), ry=(Math.random()<.5?-1:1)*360;
+        c.animate([
+          {transform:'translate3d('+dx+'px,'+dy+'px,0) rotate('+rz+'deg) rotateY('+ry+'deg) scale(.25)',opacity:0},
+          {opacity:1,offset:.35},
+          {transform:'translate3d(0,0,0) rotate(0deg) rotateY(0deg) scale(1)',opacity:1}
+        ],{duration:1300,delay:i*110,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'});
+      });
+    }
+    if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();play()}},{threshold:.25});o.observe(wg)}else play();
+  })();
+
+  // ---- Movie / photo teasers: cards flip over to other works every 3 seconds ----
+  function rotator(box,items,n){
+    if(items.length<=n) return;
+    items.forEach(function(it,i){it.classList.toggle('hs-off',i>=n)});
+    var hover=false,vis=false,busy=false;
+    box.addEventListener('mouseenter',function(){hover=true});box.addEventListener('mouseleave',function(){hover=false});
+    box.addEventListener('focusin',function(){hover=true});box.addEventListener('focusout',function(){hover=false});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.2}).observe(box)}else vis=true;
+    function load(el){var im=el.querySelector('img');if(!im)return Promise.resolve();im.loading='eager';var src=im.currentSrc||im.getAttribute('src');return new Promise(function(res){var p=new Image();p.onload=p.onerror=res;p.src=src;setTimeout(res,2500)})}
+    function swap(a,b,delay){
+      return new Promise(function(res){setTimeout(function(){
+        var o=a.animate([{transform:'perspective(900px) rotateY(0deg)'},{transform:'perspective(900px) rotateY(90deg)'}],{duration:180,easing:'ease-in',fill:'forwards'});
+        o.onfinish=function(){a.parentNode.insertBefore(b,a);a.parentNode.appendChild(a);a.classList.add('hs-off');b.classList.remove('hs-off');o.cancel();
+          b.animate([{transform:'perspective(900px) rotateY(-90deg)'},{transform:'perspective(900px) rotateY(0deg)'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=res;};
+      },delay)});
+    }
+    setInterval(function(){
+      if(busy||hover||!vis||document.hidden||(document.querySelector('.hs-viewer.on'))) return;
+      var on=items.filter(function(x){return !x.classList.contains('hs-off')}), off=items.filter(function(x){return x.classList.contains('hs-off')});
+      off.sort(function(){return Math.random()-.5}); var next=off.slice(0,on.length);
+      busy=true;
+      Promise.all(next.map(load)).then(function(){
+        return Promise.all(on.map(function(a,i){return next[i]?swap(a,next[i],i*120):null}));
+      }).then(function(){busy=false},function(){busy=false});
+    },3000);
+  }
+  if(!reduce&&document.body.animate){
+    document.querySelectorAll('.e-con.hs-rotator').forEach(function(g){rotator(g,[].slice.call(g.children).filter(function(c){return c.classList.contains('hs-card')}),4)});
+    document.querySelectorAll('.hs-photos.hs-rotator').forEach(function(w){var gal=w.querySelector('.gallery');if(gal)rotator(gal,[].slice.call(gal.querySelectorAll('.gallery-item')),matchMedia('(max-width:767px)').matches?6:5)});
+  }
+
   // viewer markup
   var V=document.createElement('div'); V.className='hs-viewer'; V.setAttribute('aria-hidden','true');
   V.innerHTML='<div class="scrim"></div><button class="hs-arrow prev" aria-label="前のカード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><article class="hs-sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="media"></div><div class="content"><span class="vk"></span><h3></h3><div class="vb"></div><div class="count"><span class="vc"></span><span class="dots"></span></div></div></article><button class="hs-arrow next" aria-label="次のカード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>';
@@ -49,8 +102,8 @@
 
   function isGal(el){return el.classList.contains('gallery-item');}
   function groupOf(el){
-    if(isGal(el)) return Array.prototype.slice.call(el.closest('.hs-photos').querySelectorAll('.gallery-item')).filter(function(x){return x.offsetParent||el.closest('.hs-photos').classList.contains('hs-collapsed')===false});
-    var g=el.parentElement.closest('.e-con'); return Array.prototype.slice.call(g.querySelectorAll('.hs-card')).filter(function(c){return c.parentElement.closest('.e-con')===g});
+    if(isGal(el)) return Array.prototype.slice.call(el.closest('.hs-photos').querySelectorAll('.gallery-item')).filter(function(x){return !x.classList.contains('hs-off')&&(x.offsetParent||el.closest('.hs-photos').classList.contains('hs-collapsed')===false)});
+    var g=el.parentElement.closest('.e-con'); return Array.prototype.slice.call(g.querySelectorAll('.hs-card')).filter(function(c){return c.parentElement.closest('.e-con')===g&&!c.classList.contains('hs-off')});
   }
   function bestSrc(img){ var ss=img.getAttribute('srcset'); if(ss){ var best=null,w=0; ss.split(',').forEach(function(p){var a=p.trim().split(/\s+/);var n=parseInt(a[1])||0;if(n>w){w=n;best=a[0]}}); if(best) return best; } return img.currentSrc||img.src; }
   function galTitle(el){ var w=el.closest('.elementor-element.hs-photos'); var p=w&&w.previousElementSibling; while(p){ var h=p.querySelector('.elementor-heading-title'); if(h) return h.textContent.trim(); p=p.previousElementSibling; } return '写真'; }

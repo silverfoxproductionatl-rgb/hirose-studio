@@ -208,3 +208,8 @@ a.hs-card{text-decoration:none;color:inherit}
 .hs-logo span{font-family:var(--latin);font-size:clamp(13px,1.5vw,18px);letter-spacing:.06em;white-space:nowrap}
 .hs-logo b{font-weight:600}
 @media (max-width:767px){.hs-logo{gap:6px;padding-bottom:26px}.hs-logo svg{width:34px}.hs-logo span{font-size:11px}}
+
+.hs-off{display:none!important}
+.hs-pre>.hs-card{opacity:0}
+#works .hs-grid{perspective:1400px}
+.hs-photos.hs-rotator .gallery{grid-template-columns:repeat(5,1fr)}
