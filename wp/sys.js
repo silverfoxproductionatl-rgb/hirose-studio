@@ -71,7 +71,7 @@
     vT.textContent=gal?galTitle(card):(h?h.textContent.trim():'');
     var d=card.querySelector('.hs-detail .elementor-widget-container')||card.querySelector('.hs-detail');
     var html='';
-    if(d){ var tmp=document.createElement('div'); tmp.innerHTML=d.innerHTML; tmp.querySelectorAll('p,li').forEach(function(p){ if(YT.test(p.textContent)&&p.textContent.replace(YT,'').replace(/YouTube[:：]?/i,'').trim()==='') p.remove(); }); html=tmp.innerHTML; }
+    if(d){ var tmp=document.createElement('div'); tmp.innerHTML=d.innerHTML; tmp.querySelectorAll('p,li').forEach(function(p){ if(YT.test(p.textContent)&&p.textContent.replace(/https?:\/\/\S+/g,'').replace(/YouTube[:：]?/i,'').trim()==='') p.remove(); }); html=tmp.innerHTML; }
     if(yt) html+='<p><a class="hs-vbtn" href="https://www.youtube.com/watch?v='+yt.id+'" target="_blank" rel="noopener">YouTubeで見る</a></p>';
     vB.innerHTML=html;
     vB.querySelectorAll('a[href^="http"]').forEach(function(a){ if(a.hostname!==location.hostname){a.target='_blank';a.rel='noopener';} });
