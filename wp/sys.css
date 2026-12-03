@@ -230,3 +230,13 @@ a.hs-card{text-decoration:none;color:inherit}
 .hs-footer ul li{font-size:12.5px}
 .hs-copy{margin-top:16px;padding-top:12px;font-size:11px;line-height:1.6}
 }
+/* phone: last two service cards (company, contact) wider so the grid ends flush */
+@media (max-width:767px){
+#works .e-con.hs-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+#works .e-con.hs-grid>.hs-card{grid-column:span 2}
+#works .e-con.hs-grid>.hs-card:nth-last-child(-n+2){grid-column:span 3}
+#works .e-con.hs-grid>.hs-card:nth-last-child(-n+2) .hs-ph,#works .e-con.hs-grid>.hs-card:nth-last-child(-n+2) .hs-art{aspect-ratio:3/2}
+#works .hs-logo-art .hs-logo{flex-direction:row;gap:8px;padding-bottom:40px}
+#works .hs-logo-art .hs-logo svg{width:30px}
+#works .hs-logo-art .hs-logo span{font-size:12px}
+}
