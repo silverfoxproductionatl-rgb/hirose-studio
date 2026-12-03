@@ -30,7 +30,7 @@ body{background:var(--bg)!important;color:var(--ink);font-family:var(--sans);lin
 .hs-drawer a small{font-family:var(--latin);font-weight:500;letter-spacing:.12em;color:var(--muted);font-size:11px;align-self:center}}
 @media (max-width:420px){.hs-nav .wm{font-size:16.5px}.hs-nav .brand svg{width:30px;height:30px}.hs-nav .cta{padding:0 12px}.hs-nav .in{gap:8px}}
 /* hero */
-.hs-hero{margin-top:var(--nav-h)!important;min-height:clamp(420px,68svh,700px)!important;color:#fff;justify-content:flex-end!important;background:#4f9fbd}
+.hs-hero{margin-top:var(--nav-h)!important;min-height:clamp(420px,68svh,700px)!important;color:#fff;justify-content:flex-end!important;background:#4f9fbd url(/wp-content/uploads/2026/12/hero-sea-poster.jpg) center/cover no-repeat}
 .hs-hero .elementor-background-video-container::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.42) 100%),linear-gradient(90deg,rgba(0,40,60,.28),rgba(0,0,0,0) 60%)}
 .hs-hero .hs-wrap{position:relative;z-index:1;padding-bottom:clamp(26px,5vw,56px)!important}
 .hs-eyebrow{font-family:var(--latin);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}

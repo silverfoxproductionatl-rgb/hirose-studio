@@ -76,7 +76,7 @@ hero = con('hs-hero', [con('hs-wrap', [
     T('<p>その人、その会社、その場所が持つ本来の魅力を見つけ、光や空気感まで丁寧にすくい取る。ヒロセスタジオは、写真と映像の力で、伝えたい価値をより鮮明に、より印象的に届けます。</p>', 'hs-lead'),
     con('hs-cta', [BTN('サービスを見る', '#works', 'hs-btn-light'), BTN('見積もり・ご相談', '#contact', 'hs-btn-gold')]),
 ])], _element_id='top', background_background='video',
-    background_video_link=U + '2026/09/シーケンス-02_6.mp4', background_play_on_mobile='yes', flex_justify_content='flex-end')
+    background_video_link=U + '2026/12/hero-sea-720p.mp4', background_video_fallback={'url': U + '2026/12/hero-sea-poster.jpg', 'id': 4333}, background_play_on_mobile='yes', flex_justify_content='flex-end')
 
 # ---------------- works ----------------
 def cat(img, en, jp, detail):
