@@ -94,7 +94,7 @@
 
 
   // pause the hero video while it is off screen
-  (function(){var hv=document.querySelector('.hs-hero video');if(!hv||!('IntersectionObserver' in window))return;new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();p&&p.catch&&p.catch(function(){})}else hv.pause()}).observe(document.querySelector('.hs-hero'));})();
+  (function tryHv(n){var hv=document.querySelector('.hs-hero video');if(!hv){if(n<8)setTimeout(function(){tryHv(n+1)},800);return}if(!('IntersectionObserver' in window))return;new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=hv.play();p&&p.catch&&p.catch(function(){})}else hv.pause()}).observe(document.querySelector('.hs-hero'));})(0);
 
   // viewer markup
   var V=document.createElement('div'); V.className='hs-viewer'; V.setAttribute('aria-hidden','true');
