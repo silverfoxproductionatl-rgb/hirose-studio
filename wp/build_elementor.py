@@ -309,7 +309,7 @@ cta = section('cta', [con('hs-cta-band', [T('<p>どうぞお気軽にお問い�
     con('hs-cta', [BTN('お問い合わせ', '#contact', 'hs-btn-gold'), BTN('04-2962-4868', 'tel:0429624868', 'hs-btn-light')])])])
 
 PAGES = {
-  'top': [sys_for('top'), hero, services, t_drone, t_movie, t_web, t_photo, contact, footer],
+  'top': [sys_for('top'), hero, services, t_movie, t_web, t_drone, t_photo, contact, footer],
   'drone': [sys_for('drone'), first(drone), cta, footer],
   'movie': [sys_for('movie'), first(movie), cta, footer],
   'web': [sys_for('web'), first(web), cta, footer],
