@@ -294,7 +294,7 @@ def teaser(k, kick, title, desc, body, btn):
 drone_cards = wrap_of(drone)[3]['elements']
 movie_cards = wrap_of(movie)[4]['elements']
 t_drone = teaser('drone', 'Drone', 'ドローン撮影', '2014年よりドローン空撮を開始。CMやTV番組など数々の番組で実績を積んで来ました。',
-                 [grid('', 3, 3, 2, copy.deepcopy(drone_cards[:3]))], 'ドローン撮影の詳細・料金を見る ›')
+                 [grid('hs-strip', 3, 3, 2, copy.deepcopy(drone_cards[:3]))], 'ドローン撮影の詳細・料金を見る ›')
 t_movie = teaser('movie', 'Movies', '映像制作', '通常撮影＋ドローンを使用して伝わる映像を。カードを開くとその場で映像をご覧いただけます。',
                  [grid('hs-rotator', 4, 3, 2, copy.deepcopy(movie_cards))], 'すべての映像を見る（%d本）›' % len(movie_cards))
 t_web = teaser('web', 'Web design', 'ウェブサイト制作', '撮影・映像はヒロセ・スタジオが、サイトの設計・制作は提携先の Silver Fox Production ATL, Inc.（米国）が担当します。ご相談・お見積もりの窓口はヒロセ・スタジオが承ります。下のサンプルはすべて Silver Fox Production ATL, Inc. の制作です。',

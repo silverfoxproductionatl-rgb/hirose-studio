@@ -213,3 +213,20 @@ a.hs-card{text-decoration:none;color:inherit}
 .hs-pre>.hs-card{opacity:0}
 #works .hs-grid{perspective:1400px}
 .hs-photos.hs-rotator .gallery{grid-template-columns:repeat(5,1fr)}
+@media (max-width:767px){.hs-photos.hs-rotator .gallery{grid-template-columns:repeat(3,1fr)}}
+
+/* phone: drone teaser cards as a sideways strip */
+@media (max-width:767px){
+.e-con.hs-strip{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px!important;margin:0 calc(-1 * var(--pad));padding:2px var(--pad) 10px!important;scroll-padding:0 var(--pad);scrollbar-width:none}
+.e-con.hs-strip::-webkit-scrollbar{display:none}
+.e-con.hs-strip>.hs-card{flex:0 0 72%!important;max-width:72%;scroll-snap-align:start}
+}
+/* phone: compact footer */
+@media (max-width:767px){
+.hs-footer{padding:26px 0 calc(18px + env(safe-area-inset-bottom))!important;font-size:12.5px;line-height:1.6;margin-top:32px!important}
+.hs-footer .hs-grid{display:flex!important;flex-direction:column!important;gap:14px!important}
+.hs-footer h5{display:none}
+.hs-footer ul{display:flex;flex-wrap:wrap;gap:4px 14px}
+.hs-footer ul li{font-size:12.5px}
+.hs-copy{margin-top:16px;padding-top:12px;font-size:11px;line-height:1.6}
+}
