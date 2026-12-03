@@ -240,3 +240,15 @@ a.hs-card{text-decoration:none;color:inherit}
 #works .hs-logo-art .hs-logo svg{width:30px}
 #works .hs-logo-art .hs-logo span{font-size:12px}
 }
+/* phone header: keep logo, phone, contact and menu inside the screen */
+@media (max-width:430px){
+.hs-nav .in{gap:6px;padding:0 max(12px,env(safe-area-inset-left))}
+.hs-nav .brand{gap:6px;min-width:0}
+.hs-nav .brand svg{width:26px;height:26px}
+.hs-nav .wm{font-size:13px;letter-spacing:.01em}
+.hs-nav .act{gap:6px}
+.hs-nav .ib{width:36px;height:36px}
+.hs-nav .ib svg{width:17px;height:17px}
+.hs-nav .cta{min-height:36px;padding:0 10px;font-size:12px;letter-spacing:.02em}
+}
+@media (max-width:350px){.hs-nav .wm span{display:none}}
