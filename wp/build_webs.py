@@ -9,6 +9,6 @@ faces=''.join(f'<div class="wd-face"><div class="wd-pair"><div class="wd-frame">
 caps=''.join(f'<div class="wd-ccap"><span><strong>{n}</strong>{c}{CR}</span><a href="{u}" target="_blank" rel="noopener">サイトを見る ›</a></div>' for *_,n,c,u in S)
 h=open('webs.html').read().replace('@@FACES@@',faces).replace('@@CAPS@@',caps)
 h=h.replace("var sec=document.querySelector('.hs-webs');if(!sec||sec.dataset.init)return;sec.dataset.init='1';",
- "var sec=document.querySelector('.hs-webs');if(!sec||sec.dataset.init)return;sec.dataset.init='1';var framed=true;try{framed=window.top!==window.self&&!/elementor-preview/.test(location.search)}catch(e){}[].forEach.call(sec.querySelectorAll('iframe[data-src]'),function(f){if(framed){f.remove()}else{f.src=f.dataset.src}});")
+ "var sec=document.querySelector('.hs-webs');if(!sec||sec.dataset.init)return;sec.dataset.init='1';var framed=true;try{framed=window.top!==window.self&&!/elementor-preview/.test(location.search)}catch(e){}[].forEach.call(sec.querySelectorAll('iframe[data-src]'),function(f){if(framed){f.remove()}else if(/satomi-iida/.test(f.dataset.src)&&f.closest('.wd-view')){satJump(f,true)}else{f.src=f.dataset.src}});")
 assert 'var framed' in h
 open('/home/claude/hirose-studio/wp/webs_widget.txt','w').write(h); print(len(h))
