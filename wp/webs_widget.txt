@@ -90,7 +90,7 @@ sec.querySelectorAll('.wd-arr').forEach(function(b){b.addEventListener('click',f
 // ---- web design page: the cube spins fast once round all samples when the page opens ----
 (function(){
  if(!/^\/web\/?$/.test(location.pathname))return;
- try{if(window.top!==window.self||sessionStorage.hsWebSpin||matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.classList.contains('elementor-editor-active'))return;sessionStorage.hsWebSpin=1}catch(e){return}
+ try{if(window.top!==window.self||(+localStorage.hsWebSpin||0)>=2||matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.classList.contains('elementor-editor-active'))return;localStorage.hsWebSpin=(+localStorage.hsWebSpin||0)+1}catch(e){return}
  var started=false;
  function start(){
   if(started)return;started=true;
