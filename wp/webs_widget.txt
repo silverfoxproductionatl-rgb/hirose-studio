@@ -41,7 +41,7 @@
 @keyframes hswdroll{0%{transform:rotateX(-25deg) rotateY(35deg)}35%,50%{transform:rotateX(-25deg) rotateY(125deg)}85%,100%{transform:rotateX(-25deg) rotateY(215deg)}}
 @media (max-width:1000px){.hs-webs .wd-pair{grid-template-columns:1fr;justify-items:center}.hs-webs .wd-pair .wd-frame{width:100%}}
 @media (max-width:900px){.hs-webs{padding:0 12px 44px}.hs-webs .wd-cube-wrap{padding:30px 0}.hs-webs .wd-stage{height:calc(28px + min(620px,178vw))}.hs-webs .wd-pair{padding:0}.hs-webs .wd-arr{width:36px;height:36px;font-size:20px}.hs-webs .wd-arr.l{left:2px;margin-top:-18px}.hs-webs .wd-arr.r{right:2px;margin-top:-18px}.hs-webs .wd-cube-cap{padding:0 4px;flex-direction:column;gap:8px}}
-.hs-webs .wd-cr a{color:inherit;text-decoration:underline;text-underline-offset:2px}.hs-webs .wd-face{transition:background-color .5s,border-color .5s}.hs-webs .wd-tface>div{transition:opacity .4s}.hs-webs .wd-stage.wd-spin .wd-tface>div{opacity:0}.hs-webs .wd-tface a.wd-crl{color:inherit;text-decoration:underline;text-underline-offset:2px}.hs-webs .wd-stage.wd-spin .wd-face,.hs-webs .wd-stage.wd-spin .wd-tface{background:transparent!important;border-color:transparent!important}.hs-webs .wd-shot{position:absolute;left:0;right:0;width:100%;height:auto;max-width:none;opacity:0;transition:opacity .6s}.hs-webs .wd-shot.on{opacity:1}@media (max-width:600px){.hs-webs .wd-arr{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.16)}.hs-webs .wd-phone{box-shadow:none!important}.hs-webs .wd-pair .wd-frame{display:none}.hs-webs .wd-phone{width:min(152px,41vw);height:min(318px,85vw);border-radius:26px;padding:6px;box-shadow:inset 0 0 0 1.5px #3a3a3c}.hs-webs .wd-pview{border-radius:20px}.hs-webs .wd-notch{top:10px;width:44px;height:12px;border-radius:8px}.hs-webs .wd-stage{height:calc(64px + min(318px,85vw))!important}}
+.hs-webs .wd-cr a{color:inherit;text-decoration:underline;text-underline-offset:2px}.hs-webs .wd-ring{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;transition:opacity .45s;will-change:transform}.hs-webs .wd-ring .wd-face{will-change:transform}.hs-webs .wd-cube{transition:opacity .45s}.hs-webs .wd-stage.wd-spin .wd-cube{opacity:0}.hs-webs .wd-face{transition:background-color .5s,border-color .5s}.hs-webs .wd-tface>div{transition:opacity .4s}.hs-webs .wd-stage.wd-spin .wd-tface>div{opacity:0}.hs-webs .wd-tface a.wd-crl{color:inherit;text-decoration:underline;text-underline-offset:2px}.hs-webs .wd-stage.wd-spin .wd-face,.hs-webs .wd-stage.wd-spin .wd-tface{background:transparent!important;border-color:transparent!important}.hs-webs .wd-shot{position:absolute;left:0;right:0;width:100%;height:auto;max-width:none;opacity:0;transition:opacity .6s}.hs-webs .wd-shot.on{opacity:1}@media (max-width:600px){.hs-webs .wd-arr{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.16)}.hs-webs .wd-phone{box-shadow:none!important}.hs-webs .wd-pair .wd-frame{display:none}.hs-webs .wd-phone{width:min(152px,41vw);height:min(318px,85vw);border-radius:26px;padding:6px;box-shadow:inset 0 0 0 1.5px #3a3a3c}.hs-webs .wd-pview{border-radius:20px}.hs-webs .wd-notch{top:10px;width:44px;height:12px;border-radius:8px}.hs-webs .wd-stage{height:calc(64px + min(318px,85vw))!important}}
 @media (min-width:601px) and (max-width:1000px){.hs-webs .wd-pair{grid-template-columns:minmax(0,1fr) auto!important;gap:16px!important;padding:0 44px!important;justify-items:stretch!important}.hs-webs .wd-pair .wd-frame{width:auto!important}.hs-webs .wd-phone{width:clamp(130px,21vw,210px);height:calc(clamp(130px,21vw,210px)*2.07);border-radius:30px;padding:8px}.hs-webs .wd-pview{border-radius:23px}.hs-webs .wd-notch{top:12px;width:54px;height:14px}.hs-webs .wd-stage{height:calc(clamp(130px,21vw,210px)*2.07 + 60px)!important}}@media (max-width:700px){.hs-webs .wd-roll{font-size:10.5px;gap:9px;margin-bottom:12px}}
 </style>
 <section class="hs-webs wd-cube-sec">
@@ -91,14 +91,23 @@ sec.querySelectorAll('.wd-arr').forEach(function(b){b.addEventListener('click',f
 (function(){
  if(!/^\/web\/?$/.test(location.pathname))return;
  try{if(window.top!==window.self||sessionStorage.hsWebSpin||matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.classList.contains('elementor-editor-active'))return;sessionStorage.hsWebSpin=1}catch(e){return}
- var T=[.42,.26,.17,.13,.12,.14,.2,.34,.62],k=0,started=false;
- function step(){
-  if(k>=n){spinning=false;st.classList.remove('wd-spin');loadNear();return}
-  var du=T[Math.round(k*(T.length-1)/(n-1))],last=k===n-1;
-  prep('left');
-  setTimeout(function(){anim(D.e,function(){cur=nx;reset();k++;step()},du,last?'cubic-bezier(.15,.75,.25,1)':(k===0?'cubic-bezier(.5,0,.9,.6)':'linear'))},16);
+ var started=false;
+ function start(){
+  if(started)return;started=true;
+  var ids=[];faces.forEach(function(f,i){if(!f.classList.contains('wd-tface'))ids.push(i)});
+  var m=ids.length;if(m<3||!st.animate)return;
+  spinning=true;busy=true;st.classList.add('wd-spin');
+  var W=st.clientWidth,r=Math.round(W/2/Math.tan(Math.PI/m))+20,step=360/m;
+  var ring=document.createElement('div');ring.className='wd-ring';
+  ids.forEach(function(fi,k){var c=faces[fi].cloneNode(true);c.classList.add('on');c.removeAttribute('id');
+   [].forEach.call(c.querySelectorAll('iframe'),function(x){x.remove()});
+   [].forEach.call(c.querySelectorAll('.wd-shot'),function(x){x.classList.add('on')});
+   c.style.transform='rotateY('+(k*step)+'deg) translateZ('+r+'px)';ring.appendChild(c)});
+  st.appendChild(ring);
+  var a=ring.animate([{transform:'translateZ(-'+r+'px) rotateY(0deg)'},{transform:'translateZ(-'+r+'px) rotateY(-720deg)'}],{duration:small?2400:2700,easing:'cubic-bezier(.42,0,.1,1)',fill:'forwards'});
+  var fin=false;function done(){if(fin)return;fin=true;spinning=false;busy=false;st.classList.remove('wd-spin');loadNear();ring.style.opacity='0';setTimeout(function(){ring.remove()},500)}
+  a.onfinish=done;setTimeout(done,(small?2400:2700)+600);
  }
- function start(){if(started)return;started=true;spinning=true;st.classList.add('wd-spin');setTimeout(step,250)}
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();start()}},{threshold:.4});io.observe(st)}else start();
 })();
 var sx=0,sy=0,down=false,ang=0;
